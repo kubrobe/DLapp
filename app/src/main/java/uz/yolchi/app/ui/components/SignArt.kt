@@ -81,7 +81,7 @@ private fun DrawScope.drawSign(id: String, tm: TextMeasurer) {
                     }
                     drawPath(hump, SignBlack)
                 }
-                "w_roundabout" -> roundArrows(p(cx, cy + 0.01f), 0.12f * s, SignBlack, 0.035f * s)
+                "w_roundabout" -> roundArrows(p(cx, cy + 0.02f), 0.13f * s, SignBlack, 0.038f * s)
                 "w_danger" -> {
                     drawLine(SignBlack, p(cx, cy - 0.17f), p(cx, cy + 0.06f), 0.07f * s, StrokeCap.Round)
                     drawCircle(SignBlack, 0.04f * s, p(cx, cy + 0.15f))
@@ -190,7 +190,7 @@ private fun DrawScope.drawSign(id: String, tm: TextMeasurer) {
                     arrow(listOf(p(0.4f, 0.82f), p(0.4f, 0.2f)), w, h, SignWhite)
                     arrow(listOf(p(0.4f, 0.6f), p(0.52f, 0.5f), p(0.82f, 0.5f)), w, h, SignWhite)
                 }
-                "m_roundabout" -> roundArrows(p(0.5f, 0.5f), 0.2f * s, SignWhite, 0.06f * s)
+                "m_roundabout" -> roundArrows(p(0.5f, 0.5f), 0.24f * s, SignWhite, 0.065f * s)
                 "m_keep_right" -> arrow(listOf(p(0.3f, 0.3f), p(0.72f, 0.72f)), w, h, SignWhite)
                 "m_min_speed" -> centeredText(tm, "50", p(0.5f, 0.5f), s * 0.36f, SignWhite)
             }
@@ -288,12 +288,12 @@ private fun DrawScope.arrowHead(from: Offset, tip: Offset, size: Float, color: C
 /** Three arrows chasing each other anticlockwise, as on the roundabout signs. */
 private fun DrawScope.roundArrows(c: Offset, r: Float, color: Color, width: Float) {
     for (k in 0 until 3) {
-        val start = k * 120f + 20f
-        val pts = (0..8).map { i ->
-            val a = Math.toRadians((start + i * 9.0)).toFloat()
+        val start = k * 120f + 10f
+        val pts = (0..12).map { i ->
+            val a = Math.toRadians((start + i * 8.0)).toFloat()
             Offset(c.x + r * cos(a), c.y - r * sin(a))
         }
-        arrow(pts, width, width * 2.6f, color)
+        arrow(pts, width, width * 2.2f, color)
     }
 }
 
