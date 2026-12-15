@@ -22,3 +22,11 @@ jobs:
         with:
           name: yolchi-debug-apk
           path: app/build/outputs/apk/debug/*.apk
+      - name: Render UI snapshots
+        continue-on-error: true
+        run: ./gradlew --no-daemon recordPaparazziDebug
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ui-snapshots
+          path: app/src/test/snapshots/images/
