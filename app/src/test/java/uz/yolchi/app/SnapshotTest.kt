@@ -47,7 +47,7 @@ class SnapshotTest {
     @Composable
     private fun Frame(lang: Lang = Lang.UZ, content: @Composable () -> Unit) {
         YolchiTheme {
-            CompositionLocalProvider(LocalLang provides lang) {
+            CompositionLocalProvider(LocalLang provides lang, androidx.compose.ui.platform.LocalInspectionMode provides true) {
                 Box(Modifier.fillMaxSize().background(Palette.Black)) {
                     content()
                     Grain()
