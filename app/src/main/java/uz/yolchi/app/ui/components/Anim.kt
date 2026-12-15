@@ -39,7 +39,8 @@ import kotlin.math.sin
 
 /** Content fades in and springs up, [index] steps after the screen appears. */
 fun Modifier.staggerIn(index: Int, stepMs: Long = 60): Modifier = composed {
-    var shown by remember { mutableStateOf(false) }
+    val preview = androidx.compose.ui.platform.LocalInspectionMode.current
+    var shown by remember { mutableStateOf(preview) }
     LaunchedEffect(Unit) { delay(stepMs * index); shown = true }
     val a by animateFloatAsState(if (shown) 1f else 0f, tween(320), label = "sa")
     val y by animateFloatAsState(if (shown) 0f else 24f, Motion.springy(), label = "sy")

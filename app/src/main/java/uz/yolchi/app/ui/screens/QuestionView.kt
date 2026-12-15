@@ -95,7 +95,8 @@ fun QuestionView(q: Question, states: List<OptionState>, enabled: Boolean, onTap
 /** Fades and springs each answer in with a small delay after the previous one. */
 @Composable
 private fun Entrance(index: Int, modifier: Modifier = Modifier, content: @Composable () -> Unit) {
-    var shown by remember { mutableStateOf(false) }
+    val preview = androidx.compose.ui.platform.LocalInspectionMode.current
+    var shown by remember { mutableStateOf(preview) }
     LaunchedEffect(Unit) { delay(70L * index + 60); shown = true }
     val a by animateFloatAsState(if (shown) 1f else 0f, tween(260), label = "a")
     val y by animateFloatAsState(if (shown) 0f else 18f, Motion.springy(), label = "y")
