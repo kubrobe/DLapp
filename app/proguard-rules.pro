@@ -1,0 +1,4 @@
+-keepattributes *Annotation*, InnerClasses
+-keep,includedescriptorclasses class uz.yolchi.app.**$$serializer { *; }
+-keepclassmembers class uz.yolchi.app.** { *** Companion; }
+-keepclasseswithmembers class uz.yolchi.app.** { kotlinx.serialization.KSerializer serializer(...); }
