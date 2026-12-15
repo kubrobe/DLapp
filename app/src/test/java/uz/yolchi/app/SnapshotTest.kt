@@ -146,9 +146,9 @@ class SnapshotTest {
                     sample.copy(
                         signId = null, text = L10n("Qaysi belgi: «To‘xtab turish taqiqlangan»?", ""),
                         options = List(4) { L10n("", "") },
-                        optionSigns = listOf("x_no_stopping", "x_no_parking", "x_no_entry", "x_no_vehicles"), answer = 1,
+                        optionSigns = listOf("x_no_stopping", "x_no_parking", "x_no_entry", "x_no_vehicles"), answer = 0,
                     ),
-                    listOf(OptionState.Dim, OptionState.Correct, OptionState.Wrong, OptionState.Dim), false,
+                    listOf(OptionState.Correct, OptionState.Wrong, OptionState.Dim, OptionState.Dim), false,
                 ) {}
             }
         }
