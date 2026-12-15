@@ -1,0 +1,133 @@
+package uz.yolchi.app.data
+
+enum class SignGroup(val title: L10n) {
+    WARNING(L10n("Ogohlantiruvchi", "Предупреждающие")),
+    PRIORITY(L10n("Imtiyoz belgilari", "Знаки приоритета")),
+    PROHIBITORY(L10n("Taqiqlovchi", "Запрещающие")),
+    MANDATORY(L10n("Buyuruvchi", "Предписывающие")),
+    INFORMATION(L10n("Axborot-ko‘rsatkich", "Информационные")),
+}
+
+data class RoadSign(
+    val id: String,
+    val group: SignGroup,
+    val name: L10n,
+    val meaning: L10n,
+)
+
+/** Every sign here is drawn in code by [uz.yolchi.app.ui.components.SignArt], so no copyrighted images ship. */
+object Signs {
+    val all: List<RoadSign> = listOf(
+        // Warning
+        RoadSign("w_rail_barrier", SignGroup.WARNING,
+            L10n("Shlagbaumli temir yo‘l kesishmasi", "Железнодорожный переезд со шлагбаумом"),
+            L10n("Oldinda shlagbaumli temir yo‘l kesishmasi bor. Tezlikni kamaytiring.", "Впереди переезд со шлагбаумом. Снизьте скорость.")),
+        RoadSign("w_traffic_light", SignGroup.WARNING,
+            L10n("Svetofor bilan tartibga solish", "Светофорное регулирование"),
+            L10n("Oldinda svetofor bilan tartibga solinadigan chorraha yoki piyodalar o‘tish joyi.", "Впереди перекрёсток или переход, регулируемый светофором.")),
+        RoadSign("w_bend_right", SignGroup.WARNING,
+            L10n("Xavfli burilish", "Опасный поворот"),
+            L10n("Oldinda ko‘rinish cheklangan keskin burilish (o‘ngga).", "Впереди закругление дороги с ограниченной видимостью (направо).")),
+        RoadSign("w_pedestrian", SignGroup.WARNING,
+            L10n("Piyodalar o‘tish joyi (ogohlantiruvchi)", "Пешеходный переход (предупреждающий)"),
+            L10n("Oldinda piyodalar o‘tish joyi bor. Piyodalarga tayyor turing.", "Впереди пешеходный переход. Будьте готовы пропустить пешеходов.")),
+        RoadSign("w_children", SignGroup.WARNING,
+            L10n("Bolalar", "Дети"),
+            L10n("Bolalar muassasasi yaqinidagi yo‘l qismi: bolalar yo‘lga chiqib qolishi mumkin.", "Участок у детского учреждения: на дороге могут появиться дети.")),
+        RoadSign("w_bump", SignGroup.WARNING,
+            L10n("Sun’iy notekislik", "Искусственная неровность"),
+            L10n("Oldinda tezlikni majburan pasaytiruvchi sun’iy notekislik.", "Впереди искусственная неровность для принудительного снижения скорости.")),
+        RoadSign("w_roundabout", SignGroup.WARNING,
+            L10n("Aylanma harakatli chorraha", "Пересечение с круговым движением"),
+            L10n("Oldinda aylanma harakat tashkil etilgan chorraha.", "Впереди перекрёсток с круговым движением.")),
+        RoadSign("w_danger", SignGroup.WARNING,
+            L10n("Boshqa xavflar", "Прочие опасности"),
+            L10n("Boshqa belgilar bilan ko‘rsatilmagan xavfli joy.", "Опасность, не предусмотренная другими предупреждающими знаками.")),
+
+        // Priority
+        RoadSign("p_main", SignGroup.PRIORITY,
+            L10n("Asosiy yo‘l", "Главная дорога"),
+            L10n("Siz asosiy yo‘ldasiz: tartibga solinmagan chorrahalarda sizga yo‘l berishadi.", "Вы на главной дороге: на нерегулируемых перекрёстках вам уступают.")),
+        RoadSign("p_main_end", SignGroup.PRIORITY,
+            L10n("Asosiy yo‘lning oxiri", "Конец главной дороги"),
+            L10n("Asosiy yo‘l tugaydi, imtiyoz endi amal qilmaydi.", "Главная дорога заканчивается, преимущество больше не действует.")),
+        RoadSign("p_give_way", SignGroup.PRIORITY,
+            L10n("Yo‘l bering", "Уступите дорогу"),
+            L10n("Kesib o‘tilayotgan yo‘ldagi transport vositalariga yo‘l bering.", "Уступите дорогу транспорту на пересекаемой дороге.")),
+        RoadSign("p_stop", SignGroup.PRIORITY,
+            L10n("To‘xtamasdan harakatlanish taqiqlanadi", "Движение без остановки запрещено"),
+            L10n("To‘xtash chizig‘i (yoki chorraha chegarasi) oldida albatta to‘xtang va yo‘l bering.", "Обязательно остановитесь перед стоп-линией (или краем перекрёстка) и уступите дорогу.")),
+
+        // Prohibitory
+        RoadSign("x_no_entry", SignGroup.PROHIBITORY,
+            L10n("Kirish taqiqlangan", "Въезд запрещён"),
+            L10n("Shu yo‘nalishda barcha transport vositalarining kirishi taqiqlanadi.", "Запрещён въезд всех транспортных средств в этом направлении.")),
+        RoadSign("x_no_vehicles", SignGroup.PROHIBITORY,
+            L10n("Harakatlanish taqiqlangan", "Движение запрещено"),
+            L10n("Barcha transport vositalarining harakatlanishi taqiqlanadi.", "Запрещено движение всех транспортных средств.")),
+        RoadSign("x_no_overtaking", SignGroup.PROHIBITORY,
+            L10n("Quvib o‘tish taqiqlangan", "Обгон запрещён"),
+            L10n("Sekin harakatlanuvchi bo‘lmagan transport vositalarini quvib o‘tish taqiqlanadi.", "Запрещён обгон всех транспортных средств, кроме тихоходных.")),
+        RoadSign("x_speed_40", SignGroup.PROHIBITORY,
+            L10n("Maksimal tezlikni cheklash", "Ограничение максимальной скорости"),
+            L10n("Belgida ko‘rsatilganidan (40 km/soat) yuqori tezlikda harakatlanish taqiqlanadi.", "Запрещено движение со скоростью выше указанной (40 км/ч).")),
+        RoadSign("x_no_stopping", SignGroup.PROHIBITORY,
+            L10n("To‘xtash taqiqlangan", "Остановка запрещена"),
+            L10n("To‘xtash ham, to‘xtab turish ham taqiqlanadi.", "Запрещены и остановка, и стоянка.")),
+        RoadSign("x_no_parking", SignGroup.PROHIBITORY,
+            L10n("To‘xtab turish taqiqlangan", "Стоянка запрещена"),
+            L10n("To‘xtab turish taqiqlanadi, qisqa to‘xtashga ruxsat.", "Стоянка запрещена, кратковременная остановка разрешена.")),
+        RoadSign("x_no_left", SignGroup.PROHIBITORY,
+            L10n("Chapga burilish taqiqlangan", "Поворот налево запрещён"),
+            L10n("Chapga burilish taqiqlanadi.", "Поворот налево запрещён.")),
+        RoadSign("x_no_uturn", SignGroup.PROHIBITORY,
+            L10n("Qayrilib olish taqiqlangan", "Разворот запрещён"),
+            L10n("Qayrilib olish taqiqlanadi.", "Разворот запрещён.")),
+        RoadSign("x_no_pedestrians", SignGroup.PROHIBITORY,
+            L10n("Piyodalar harakati taqiqlangan", "Движение пешеходов запрещено"),
+            L10n("Piyodalarning harakatlanishi taqiqlanadi.", "Движение пешеходов запрещено.")),
+
+        // Mandatory
+        RoadSign("m_straight", SignGroup.MANDATORY,
+            L10n("To‘g‘riga harakatlanish", "Движение прямо"),
+            L10n("Faqat to‘g‘riga harakatlanishga ruxsat etiladi.", "Разрешено движение только прямо.")),
+        RoadSign("m_right", SignGroup.MANDATORY,
+            L10n("O‘ngga harakatlanish", "Движение направо"),
+            L10n("Faqat o‘ngga harakatlanishga ruxsat etiladi.", "Разрешено движение только направо.")),
+        RoadSign("m_straight_right", SignGroup.MANDATORY,
+            L10n("To‘g‘riga yoki o‘ngga harakatlanish", "Движение прямо или направо"),
+            L10n("Faqat to‘g‘riga yoki o‘ngga harakatlanishga ruxsat etiladi.", "Разрешено движение только прямо или направо.")),
+        RoadSign("m_roundabout", SignGroup.MANDATORY,
+            L10n("Aylanma harakat", "Круговое движение"),
+            L10n("Strelkalar ko‘rsatgan yo‘nalishda aylanma harakatlanish.", "Движение по кругу в направлении стрелок.")),
+        RoadSign("m_keep_right", SignGroup.MANDATORY,
+            L10n("To‘siqni o‘ngdan aylanib o‘tish", "Объезд препятствия справа"),
+            L10n("To‘siqni faqat o‘ng tomondan aylanib o‘tishga ruxsat.", "Объезд препятствия разрешён только справа.")),
+        RoadSign("m_min_speed", SignGroup.MANDATORY,
+            L10n("Eng kam tezlikni cheklash", "Ограничение минимальной скорости"),
+            L10n("Ko‘rsatilgan (50 km/soat) yoki undan yuqori tezlikda harakatlanish kerak.", "Двигаться нужно не медленнее указанной скорости (50 км/ч).")),
+
+        // Information
+        RoadSign("i_one_way", SignGroup.INFORMATION,
+            L10n("Bir tomonlama harakatlanadigan yo‘l", "Дорога с односторонним движением"),
+            L10n("Butun kengligi bo‘ylab transport bir yo‘nalishda harakatlanadi.", "Движение по всей ширине дороги в одном направлении.")),
+        RoadSign("i_crosswalk", SignGroup.INFORMATION,
+            L10n("Piyodalar o‘tish joyi", "Пешеходный переход"),
+            L10n("Piyodalar o‘tish joyini bildiradi. Piyodalarga yo‘l bering.", "Обозначает пешеходный переход. Уступите пешеходам.")),
+        RoadSign("i_parking", SignGroup.INFORMATION,
+            L10n("To‘xtab turish joyi", "Место стоянки"),
+            L10n("Transport vositalarini to‘xtatib qo‘yish mumkin bo‘lgan joy.", "Место, где разрешена стоянка транспортных средств.")),
+        RoadSign("i_dead_end", SignGroup.INFORMATION,
+            L10n("Berk ko‘cha", "Тупик"),
+            L10n("Oldinda o‘tib bo‘lmaydigan yo‘l (berk ko‘cha).", "Дорога без сквозного проезда.")),
+        RoadSign("i_town_start", SignGroup.INFORMATION,
+            L10n("Aholi punktining boshlanishi", "Начало населённого пункта"),
+            L10n("Shu yerdan aholi punktida harakatlanish qoidalari, jumladan 70 km/soat cheklovi amal qiladi.", "С этого места действуют правила движения в населённом пункте, в т.ч. ограничение 70 км/ч.")),
+        RoadSign("i_town_end", SignGroup.INFORMATION,
+            L10n("Aholi punktining oxiri", "Конец населённого пункта"),
+            L10n("Aholi punktidagi talablar shu yerda tugaydi.", "Здесь заканчивается действие требований для населённого пункта.")),
+    )
+
+    private val byId = all.associateBy { it.id }
+    fun get(id: String): RoadSign = byId.getValue(id)
+}

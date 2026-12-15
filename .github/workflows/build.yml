@@ -1,0 +1,48 @@
+name: Build APK
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Build debug APK
+        run: ./gradlew --no-daemon assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: yolchi-debug-apk
+          path: app/build/outputs/apk/debug/*.apk
+      - name: Publish APK to the "preview" release (direct phone download)
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp app/build/outputs/apk/debug/app-debug.apk yolchi-preview.apk
+          gh release view preview >/dev/null 2>&1 || gh release create preview --prerelease \
+            --title "Yo‘lchi preview build" \
+            --notes "Latest test build. On your phone, tap yolchi-preview.apk to download and install (allow installs from your browser when Android asks)."
+          gh release upload preview yolchi-preview.apk --clobber
+          gh release edit preview --target "$GITHUB_SHA" --notes "Latest test build from ${GITHUB_REF_NAME} (${GITHUB_SHA::7}). On your phone, tap yolchi-preview.apk to download and install (allow installs from your browser when Android asks)."
+      - name: Render UI snapshots
+        continue-on-error: true
+        run: ./gradlew --no-daemon recordPaparazziDebug
+      - name: Commit refreshed snapshots so they show in the pull request
+        if: github.event_name == 'push' && startsWith(github.ref_name, 'claude/')
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add app/src/test/snapshots/images
+          git diff --cached --quiet || (git commit -m "Update UI snapshots [skip ci]" && git push)
