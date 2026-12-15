@@ -1,800 +1,1843 @@
 {
- "version": 1,
- "source": "Original questions written for Yo‘lchi from Uzbekistan Traffic Rules (CM Resolution 172, 2022). Not the official exam bank.",
+ "version": 2,
+ "source": "Original questions written for Yo‘lchi from Uzbekistan Traffic Rules (CM Resolution 172, 2022). Not the official exam bank. Option order is shuffled by the app; the first option is correct.",
  "questions": [
+  {
+   "id": "pic_01",
+   "topic": "intersections",
+   "q": {
+    "uz": "Qaysi transport vositasi birinchi bo‘lib o‘tadi?",
+    "ru": "Какое транспортное средство проедет первым?"
+   },
+   "options": [
+    {
+     "uz": "A",
+     "ru": "A"
+    },
+    {
+     "uz": "B",
+     "ru": "B"
+    },
+    {
+     "uz": "Ikkalasi bir vaqtda, chunki yo‘nalishlari kesishmaydi",
+     "ru": "Оба одновременно, их пути не пересекаются"
+    },
+    {
+     "uz": "Qaysi biri chorrahaga birinchi yetib kelgan bo‘lsa",
+     "ru": "Тот, кто первым подъехал к перекрёстку"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "uz": "Teng ahamiyatli chorraha: B uchun A o‘ng tomonda, shuning uchun B yo‘l beradi.",
+    "ru": "Равнозначный перекрёсток: для B автомобиль A находится справа, поэтому B уступает."
+   },
+   "scene": {
+    "vehicles": [
+     {
+      "id": "A",
+      "from": "S",
+      "to": "N"
+     },
+     {
+      "id": "B",
+      "from": "W",
+      "to": "E"
+     }
+    ]
+   }
+  },
+  {
+   "id": "pic_02",
+   "topic": "intersections",
+   "q": {
+    "uz": "Qaysi transport vositasi birinchi bo‘lib o‘tadi?",
+    "ru": "Какое транспортное средство проедет первым?"
+   },
+   "options": [
+    {
+     "uz": "B",
+     "ru": "B"
+    },
+    {
+     "uz": "A, chunki u qarshidagi avtomobilning chap tomonida emas",
+     "ru": "A, потому что встречный не находится справа"
+    },
+    {
+     "uz": "A, chunki chapga burilish oldinroq boshlangan",
+     "ru": "A, потому что начал поворот раньше"
+    },
+    {
+     "uz": "Ikkalasi bir vaqtda",
+     "ru": "Оба одновременно"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "uz": "Chapga burilayotgan A qarshidan to‘g‘riga ketayotgan B ga yo‘l beradi.",
+    "ru": "A при повороте налево уступает встречному B, едущему прямо."
+   },
+   "scene": {
+    "vehicles": [
+     {
+      "id": "A",
+      "from": "S",
+      "to": "W"
+     },
+     {
+      "id": "B",
+      "from": "N",
+      "to": "S"
+     }
+    ]
+   }
+  },
+  {
+   "id": "pic_03",
+   "topic": "intersections",
+   "q": {
+    "uz": "Transport vositalari qaysi tartibda o‘tadi?",
+    "ru": "В каком порядке проедут транспортные средства?"
+   },
+   "options": [
+    {
+     "uz": "C, B, A",
+     "ru": "C, B, A"
+    },
+    {
+     "uz": "A, B, C",
+     "ru": "A, B, C"
+    },
+    {
+     "uz": "B, C, A",
+     "ru": "B, C, A"
+    },
+    {
+     "uz": "B, A, C",
+     "ru": "B, A, C"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "uz": "O‘ng qo‘l qoidasi: C ning o‘ng tomoni bo‘sh, u birinchi. Keyin B (o‘ngidagi C ketdi), oxirida A.",
+    "ru": "Правило правой руки: справа от C никого — он первый. Затем B (C уже проехал), последним A."
+   },
+   "scene": {
+    "vehicles": [
+     {
+      "id": "A",
+      "from": "S",
+      "to": "N"
+     },
+     {
+      "id": "B",
+      "from": "E",
+      "to": "W"
+     },
+     {
+      "id": "C",
+      "from": "N",
+      "to": "S"
+     }
+    ]
+   }
+  },
+  {
+   "id": "pic_04",
+   "topic": "intersections",
+   "q": {
+    "uz": "Qaysi transport vositasi birinchi bo‘lib o‘tadi?",
+    "ru": "Какое транспортное средство проедет первым?"
+   },
+   "options": [
+    {
+     "uz": "B",
+     "ru": "B"
+    },
+    {
+     "uz": "A, chunki B uning chap tomonida",
+     "ru": "A, потому что B у него слева"
+    },
+    {
+     "uz": "A, chunki u to‘g‘riga ketmoqda",
+     "ru": "A, потому что едет прямо"
+    },
+    {
+     "uz": "Ikkalasi bir vaqtda",
+     "ru": "Оба одновременно"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "uz": "A «Yo‘l bering» belgisi bilan ikkinchi darajali yo‘lda, B asosiy yo‘lda. O‘ng qo‘l qoidasi bu yerda qo‘llanmaydi.",
+    "ru": "A на второстепенной дороге со знаком «Уступите дорогу», B на главной. Правило правой руки здесь не применяется."
+   },
+   "scene": {
+    "vehicles": [
+     {
+      "id": "A",
+      "from": "S",
+      "to": "N"
+     },
+     {
+      "id": "B",
+      "from": "W",
+      "to": "E"
+     }
+    ],
+    "signs": [
+     {
+      "id": "p_give_way",
+      "at": "S"
+     },
+     {
+      "id": "p_main",
+      "at": "W"
+     }
+    ]
+   }
+  },
+  {
+   "id": "pic_05",
+   "topic": "intersections",
+   "q": {
+    "uz": "A haydovchisi qanday harakat qilishi kerak?",
+    "ru": "Как должен поступить водитель A?"
+   },
+   "options": [
+    {
+     "uz": "To‘xtash chizig‘i oldida albatta to‘xtab, keyin o‘ngga burilishi",
+     "ru": "Обязательно остановиться у стоп-линии, затем повернуть направо"
+    },
+    {
+     "uz": "Chorrahada hech kim bo‘lmagani uchun to‘xtamasdan burilishi",
+     "ru": "Повернуть без остановки, раз на перекрёстке никого нет"
+    },
+    {
+     "uz": "Tezlikni 20 km/soatgacha kamaytirib burilishi",
+     "ru": "Снизить скорость до 20 км/ч и повернуть"
+    },
+    {
+     "uz": "Faqat chapdan transport kelmasa to‘xtamasligi mumkin",
+     "ru": "Можно не останавливаться, если слева никого нет"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "uz": "«To‘xtamasdan harakatlanish taqiqlanadi» belgisida chorrahada hech kim bo‘lmasa ham to‘xtash shart.",
+    "ru": "У знака «Движение без остановки запрещено» остановка обязательна, даже если перекрёсток пуст."
+   },
+   "scene": {
+    "vehicles": [
+     {
+      "id": "A",
+      "from": "S",
+      "to": "E"
+     }
+    ],
+    "signs": [
+     {
+      "id": "p_stop",
+      "at": "S"
+     }
+    ]
+   }
+  },
+  {
+   "id": "pic_06",
+   "topic": "intersections",
+   "q": {
+    "uz": "Qaysi transport vositasi birinchi bo‘lib o‘tadi?",
+    "ru": "Какое транспортное средство проедет первым?"
+   },
+   "options": [
+    {
+     "uz": "Tramvay",
+     "ru": "Трамвай"
+    },
+    {
+     "uz": "A, chunki tramvay uning chap tomonida",
+     "ru": "A, потому что трамвай у него слева"
+    },
+    {
+     "uz": "A, chunki tramvay o‘ng tomondagiga yo‘l berishi kerak",
+     "ru": "A, потому что трамвай должен уступить тому, кто справа"
+    },
+    {
+     "uz": "Ikkalasi bir vaqtda",
+     "ru": "Оба одновременно"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "uz": "Teng ahamiyatli yo‘llarda tramvay harakat yo‘nalishidan qat’i nazar relssiz transportdan ustun.",
+    "ru": "На равнозначных дорогах трамвай имеет преимущество перед безрельсовыми ТС независимо от направления."
+   },
+   "scene": {
+    "vehicles": [
+     {
+      "id": "T",
+      "from": "N",
+      "to": "S",
+      "type": "tram"
+     },
+     {
+      "id": "A",
+      "from": "W",
+      "to": "E"
+     }
+    ],
+    "rails": [
+     "N",
+     "S"
+    ]
+   }
+  },
+  {
+   "id": "pic_07",
+   "topic": "intersections",
+   "q": {
+    "uz": "Qaysi transport vositasi birinchi bo‘lib o‘tadi?",
+    "ru": "Какое транспортное средство проедет первым?"
+   },
+   "options": [
+    {
+     "uz": "B",
+     "ru": "B"
+    },
+    {
+     "uz": "A, chunki ikkalasining ham yashil chirog‘i yonmoqda va A o‘ngda",
+     "ru": "A, у обоих зелёный, а A справа"
+    },
+    {
+     "uz": "A, chunki B o‘ngga burilmoqda va sekinlashadi",
+     "ru": "A, потому что B поворачивает направо и тормозит"
+    },
+    {
+     "uz": "Ikkalasi bir vaqtda",
+     "ru": "Оба одновременно"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "uz": "Yashil chiroqda chapga burilayotgan A qarshidan to‘g‘riga va o‘ngga ketayotganlarga yo‘l beradi.",
+    "ru": "На зелёный A, поворачивая налево, уступает встречным, едущим прямо и направо."
+   },
+   "scene": {
+    "vehicles": [
+     {
+      "id": "A",
+      "from": "S",
+      "to": "W"
+     },
+     {
+      "id": "B",
+      "from": "N",
+      "to": "W"
+     }
+    ],
+    "lights": {
+     "S": "green",
+     "N": "green"
+    }
+   }
+  },
+  {
+   "id": "pic_08",
+   "topic": "intersections",
+   "q": {
+    "uz": "A haydovchisi o‘ngga burilmoqda. U nima qilishi kerak?",
+    "ru": "Водитель A поворачивает направо. Что он должен сделать?"
+   },
+   "options": [
+    {
+     "uz": "Burilayotgan yo‘lni kesib o‘tayotgan piyodaga yo‘l berishi",
+     "ru": "Уступить пешеходу, переходящему дорогу, на которую он поворачивает"
+    },
+    {
+     "uz": "Burilishni davom ettirishi: unga yashil chiroq yonmoqda",
+     "ru": "Продолжить поворот: у него горит зелёный"
+    },
+    {
+     "uz": "Tovush signali berib, piyodani ogohlantirishi",
+     "ru": "Подать звуковой сигнал и предупредить пешехода"
+    },
+    {
+     "uz": "Piyodaning orqasidan aylanib o‘tishi",
+     "ru": "Объехать пешехода сзади"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "uz": "Burilishda haydovchi o‘zi burilayotgan yo‘lning qatnov qismini kesib o‘tayotgan piyodalarga yo‘l beradi.",
+    "ru": "При повороте водитель уступает пешеходам, переходящим проезжую часть, на которую он поворачивает."
+   },
+   "scene": {
+    "vehicles": [
+     {
+      "id": "A",
+      "from": "S",
+      "to": "E"
+     }
+    ],
+    "lights": {
+     "S": "green"
+    },
+    "crosswalks": [
+     "E"
+    ],
+    "peds": [
+     {
+      "at": "E",
+      "side": "N"
+     }
+    ]
+   }
+  },
+  {
+   "id": "pic_09",
+   "topic": "intersections",
+   "q": {
+    "uz": "Qaysi transport vositasi birinchi bo‘lib o‘tadi?",
+    "ru": "Какое транспортное средство проедет первым?"
+   },
+   "options": [
+    {
+     "uz": "Maxsus signalli avtomobil",
+     "ru": "Автомобиль со спецсигналом"
+    },
+    {
+     "uz": "A, chunki u maxsus avtomobilning o‘ng tomonida",
+     "ru": "A, потому что он справа от спецавтомобиля"
+    },
+    {
+     "uz": "A, agar maxsus avtomobilda tovush signali yoqilmagan bo‘lsa ham",
+     "ru": "A, даже если у спецавтомобиля включены маячки"
+    },
+    {
+     "uz": "Ikkalasi bir vaqtda",
+     "ru": "Оба одновременно"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "uz": "Ko‘k (ko‘k-qizil) chiroqli va tovush signalli maxsus transportga barcha yo‘l beradi.",
+    "ru": "Спецтранспорту с проблесковым маячком и звуковым сигналом уступают все."
+   },
+   "scene": {
+    "vehicles": [
+     {
+      "id": "A",
+      "from": "S",
+      "to": "N"
+     },
+     {
+      "id": "E",
+      "from": "W",
+      "to": "E",
+      "type": "emergency"
+     }
+    ]
+   }
+  },
+  {
+   "id": "pic_10",
+   "topic": "intersections",
+   "q": {
+    "uz": "Qaysi transport vositasi birinchi bo‘lib o‘tadi?",
+    "ru": "Какое транспортное средство проедет первым?"
+   },
+   "options": [
+    {
+     "uz": "B",
+     "ru": "B"
+    },
+    {
+     "uz": "A, chunki T-simon chorrahada to‘g‘ri davom etuvchi yo‘l asosiy",
+     "ru": "A, на Т-образном перекрёстке сквозная дорога главная"
+    },
+    {
+     "uz": "A, chunki B to‘g‘riga ketmoqda",
+     "ru": "A, потому что B едет прямо"
+    },
+    {
+     "uz": "Bir vaqtda",
+     "ru": "Одновременно"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "uz": "T-simon chorraha belgilarsiz bo‘lsa teng ahamiyatli. A uchun B o‘ng tomonda va A chapga burilmoqda, A yo‘l beradi.",
+    "ru": "Т-образный перекрёсток без знаков равнозначный. Для A автомобиль B справа, и A поворачивает налево, A уступает."
+   },
+   "scene": {
+    "arms": [
+     "W",
+     "E",
+     "S"
+    ],
+    "vehicles": [
+     {
+      "id": "A",
+      "from": "S",
+      "to": "W"
+     },
+     {
+      "id": "B",
+      "from": "E",
+      "to": "W"
+     }
+    ]
+   }
+  },
+  {
+   "id": "pic_11",
+   "topic": "intersections",
+   "q": {
+    "uz": "Qaysi transport vositasi birinchi bo‘lib o‘tadi?",
+    "ru": "Какое транспортное средство проедет первым?"
+   },
+   "options": [
+    {
+     "uz": "B",
+     "ru": "B"
+    },
+    {
+     "uz": "A, chunki u to‘g‘ri yo‘lda ketmoqda",
+     "ru": "A, потому что едет по сквозной дороге"
+    },
+    {
+     "uz": "A, chunki B burilmoqda",
+     "ru": "A, потому что B поворачивает"
+    },
+    {
+     "uz": "Bir vaqtda",
+     "ru": "Одновременно"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "uz": "Belgisiz T-simon chorraha teng ahamiyatli: A uchun B o‘ng tomonda, A yo‘l beradi.",
+    "ru": "Т-образный перекрёсток без знаков равнозначный: для A автомобиль B справа, A уступает."
+   },
+   "scene": {
+    "arms": [
+     "W",
+     "E",
+     "S"
+    ],
+    "vehicles": [
+     {
+      "id": "A",
+      "from": "W",
+      "to": "E"
+     },
+     {
+      "id": "B",
+      "from": "S",
+      "to": "E"
+     }
+    ]
+   }
+  },
+  {
+   "id": "pic_12",
+   "topic": "intersections",
+   "q": {
+    "uz": "Transport vositalari qaysi tartibda o‘tadi?",
+    "ru": "В каком порядке проедут транспортные средства?"
+   },
+   "options": [
+    {
+     "uz": "C, A, B",
+     "ru": "C, A, B"
+    },
+    {
+     "uz": "A, C, B",
+     "ru": "A, C, B"
+    },
+    {
+     "uz": "C, B, A",
+     "ru": "C, B, A"
+    },
+    {
+     "uz": "A, B, C",
+     "ru": "A, B, C"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "uz": "A va C asosiy yo‘lda: chapga burilayotgan A qarshidagi C ga yo‘l beradi. B ikkinchi darajali yo‘lda va oxirida o‘tadi.",
+    "ru": "A и C на главной: A при повороте налево уступает встречному C. B на второстепенной и проезжает последним."
+   },
+   "scene": {
+    "vehicles": [
+     {
+      "id": "A",
+      "from": "S",
+      "to": "W"
+     },
+     {
+      "id": "B",
+      "from": "W",
+      "to": "E"
+     },
+     {
+      "id": "C",
+      "from": "N",
+      "to": "S"
+     }
+    ],
+    "signs": [
+     {
+      "id": "p_main",
+      "at": "S"
+     },
+     {
+      "id": "p_main",
+      "at": "N"
+     },
+     {
+      "id": "p_give_way",
+      "at": "W"
+     },
+     {
+      "id": "p_give_way",
+      "at": "E"
+     }
+    ]
+   }
+  },
+  {
+   "id": "pic_13",
+   "topic": "intersections",
+   "q": {
+    "uz": "A haydovchisi o‘ngga burilishi mumkinmi?",
+    "ru": "Может ли водитель A повернуть направо?"
+   },
+   "options": [
+    {
+     "uz": "Yo‘q, qizil chiroqda harakatlanish taqiqlanadi",
+     "ru": "Нет, на красный движение запрещено"
+    },
+    {
+     "uz": "Ha, agar o‘ng tomondan piyoda bo‘lmasa",
+     "ru": "Да, если справа нет пешеходов"
+    },
+    {
+     "uz": "Ha, o‘ngga burilish har doim ruxsat etiladi",
+     "ru": "Да, поворот направо разрешён всегда"
+    },
+    {
+     "uz": "Ha, to‘xtab, keyin ehtiyotkorlik bilan",
+     "ru": "Да, после остановки и с осторожностью"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "uz": "Qo‘shimcha seksiyada yashil strelka bo‘lmasa, qizil chiroq barcha yo‘nalishlarda harakatni taqiqlaydi.",
+    "ru": "Без зелёной стрелки в дополнительной секции красный запрещает движение во всех направлениях."
+   },
+   "scene": {
+    "vehicles": [
+     {
+      "id": "A",
+      "from": "S",
+      "to": "E"
+     }
+    ],
+    "lights": {
+     "S": "red"
+    }
+   }
+  },
+  {
+   "id": "pic_14",
+   "topic": "intersections",
+   "q": {
+    "uz": "Qaysi transport vositasi birinchi bo‘lib o‘tadi?",
+    "ru": "Какое транспортное средство проедет первым?"
+   },
+   "options": [
+    {
+     "uz": "B",
+     "ru": "B"
+    },
+    {
+     "uz": "A, chunki sariq chiroq miltillab turgan chorrahada o‘ng qo‘l qoidasi amal qiladi",
+     "ru": "A, при мигающем жёлтом действует правило правой руки"
+    },
+    {
+     "uz": "A, chunki svetofor unga ham ishlayapti",
+     "ru": "A, светофор работает и для него"
+    },
+    {
+     "uz": "Bir vaqtda",
+     "ru": "Одновременно"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "uz": "Miltillovchi sariqda chorraha tartibga solinmagan, shuning uchun imtiyoz belgilari amal qiladi: A «Yo‘l bering» belgisi bo‘yicha yo‘l beradi.",
+    "ru": "При мигающем жёлтом перекрёсток нерегулируемый, действуют знаки приоритета: A уступает по знаку «Уступите дорогу»."
+   },
+   "scene": {
+    "vehicles": [
+     {
+      "id": "A",
+      "from": "S",
+      "to": "N"
+     },
+     {
+      "id": "B",
+      "from": "E",
+      "to": "W"
+     }
+    ],
+    "lights": {
+     "S": "yellow_flash",
+     "E": "yellow_flash"
+    },
+    "signs": [
+     {
+      "id": "p_give_way",
+      "at": "S"
+     }
+    ]
+   }
+  },
+  {
+   "id": "pic_15",
+   "topic": "intersections",
+   "q": {
+    "uz": "Qaysi transport vositasi birinchi bo‘lib o‘tadi?",
+    "ru": "Какое транспортное средство проедет первым?"
+   },
+   "options": [
+    {
+     "uz": "A",
+     "ru": "A"
+    },
+    {
+     "uz": "B, chunki u A ning chap tomonida",
+     "ru": "B, он слева от A"
+    },
+    {
+     "uz": "B, chunki chapga burilish ustun",
+     "ru": "B, поворот налево имеет преимущество"
+    },
+    {
+     "uz": "Bir vaqtda",
+     "ru": "Одновременно"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "uz": "Chapga burilayotgan B qarshidan to‘g‘riga ketayotgan A ga yo‘l beradi.",
+    "ru": "B при повороте налево уступает встречному A, едущему прямо."
+   },
+   "scene": {
+    "vehicles": [
+     {
+      "id": "A",
+      "from": "S",
+      "to": "N"
+     },
+     {
+      "id": "B",
+      "from": "N",
+      "to": "E"
+     }
+    ]
+   }
+  },
+  {
+   "id": "pic_16",
+   "topic": "intersections",
+   "q": {
+    "uz": "Qaysi transport vositasi birinchi bo‘lib o‘tadi?",
+    "ru": "Какое транспортное средство проедет первым?"
+   },
+   "options": [
+    {
+     "uz": "A",
+     "ru": "A"
+    },
+    {
+     "uz": "B, chunki u to‘g‘riga ketmoqda",
+     "ru": "B, потому что едет прямо"
+    },
+    {
+     "uz": "B, chunki A burilmoqda",
+     "ru": "B, потому что A поворачивает"
+    },
+    {
+     "uz": "Bir vaqtda",
+     "ru": "Одновременно"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "uz": "Teng ahamiyatli chorrahada B uchun A o‘ng tomonda (o‘ngga burilayotgan bo‘lsa ham), B yo‘l beradi.",
+    "ru": "На равнозначном перекрёстке для B автомобиль A справа (хоть и поворачивает), B уступает."
+   },
+   "scene": {
+    "vehicles": [
+     {
+      "id": "A",
+      "from": "S",
+      "to": "E"
+     },
+     {
+      "id": "B",
+      "from": "W",
+      "to": "E"
+     }
+    ]
+   }
+  },
+  {
+   "id": "pic_17",
+   "topic": "intersections",
+   "q": {
+    "uz": "A qaysi yo‘nalishlarda harakatlanishi mumkin?",
+    "ru": "В каких направлениях может двигаться A?"
+   },
+   "options": [
+    {
+     "uz": "Faqat to‘g‘riga va o‘ngga",
+     "ru": "Только прямо и направо"
+    },
+    {
+     "uz": "To‘g‘riga, o‘ngga va qayrilib olishga",
+     "ru": "Прямо, направо и на разворот"
+    },
+    {
+     "uz": "Istalgan yo‘nalishda, chunki belgi faqat yuk mashinalariga",
+     "ru": "В любом, знак только для грузовиков"
+    },
+    {
+     "uz": "Faqat o‘ngga",
+     "ru": "Только направо"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "uz": "«To‘g‘riga yoki o‘ngga harakatlanish» belgisi faqat ko‘rsatilgan yo‘nalishlarga ruxsat beradi.",
+    "ru": "Знак «Движение прямо или направо» разрешает только указанные направления."
+   },
+   "scene": {
+    "vehicles": [
+     {
+      "id": "A",
+      "from": "S",
+      "to": "S"
+     }
+    ],
+    "signs": [
+     {
+      "id": "m_straight_right",
+      "at": "S"
+     }
+    ]
+   }
+  },
+  {
+   "id": "pic_18",
+   "topic": "intersections",
+   "q": {
+    "uz": "A chapga burila oladimi?",
+    "ru": "Может ли A повернуть налево?"
+   },
+   "options": [
+    {
+     "uz": "Yo‘q, belgi chapga burilishni taqiqlaydi",
+     "ru": "Нет, знак запрещает поворот налево"
+    },
+    {
+     "uz": "Ha, qarshidan transport bo‘lmasa",
+     "ru": "Да, если нет встречных"
+    },
+    {
+     "uz": "Ha, chunki chorraha teng ahamiyatli",
+     "ru": "Да, перекрёсток равнозначный"
+    },
+    {
+     "uz": "Faqat yashil chiroqda",
+     "ru": "Только на зелёный"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "uz": "«Chapga burilish taqiqlangan» belgisi o‘rnatilgan chorrahada chapga burilib bo‘lmaydi.",
+    "ru": "На перекрёстке со знаком «Поворот налево запрещён» поворачивать налево нельзя."
+   },
+   "scene": {
+    "vehicles": [
+     {
+      "id": "A",
+      "from": "S",
+      "to": "W"
+     }
+    ],
+    "signs": [
+     {
+      "id": "x_no_left",
+      "at": "S"
+     }
+    ]
+   }
+  },
+  {
+   "id": "pic_19",
+   "topic": "intersections",
+   "q": {
+    "uz": "A hovlidan (yondosh hududdan) chiqmoqda. Qaysi tartibda o‘tishadi?",
+    "ru": "A выезжает со двора (прилегающей территории). В каком порядке проедут?"
+   },
+   "options": [
+    {
+     "uz": "B, A",
+     "ru": "B, A"
+    },
+    {
+     "uz": "A, B",
+     "ru": "A, B"
+    },
+    {
+     "uz": "Bir vaqtda",
+     "ru": "Одновременно"
+    },
+    {
+     "uz": "Qaysi biri tezroq bo‘lsa",
+     "ru": "Кто быстрее"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "uz": "Hovli (yondosh hudud)dan chiqayotgan A yo‘lda ketayotgan barchaga yo‘l beradi, B o‘ngda bo‘lmasa ham.",
+    "ru": "Выезжающий с прилегающей территории A уступает всем на дороге, даже если B не справа."
+   },
+   "scene": {
+    "arms": [
+     "W",
+     "E",
+     "S"
+    ],
+    "vehicles": [
+     {
+      "id": "A",
+      "from": "S",
+      "to": "E"
+     },
+     {
+      "id": "B",
+      "from": "W",
+      "to": "E"
+     }
+    ]
+   }
+  },
+  {
+   "id": "pic_20",
+   "topic": "maneuvers",
+   "q": {
+    "uz": "A haydovchisi yuk mashinasini quvib o‘tishi mumkinmi?",
+    "ru": "Может ли водитель A обогнать грузовик?"
+   },
+   "options": [
+    {
+     "uz": "Yo‘q, yaxlit chiziqni kesib o‘tish taqiqlanadi",
+     "ru": "Нет, пересекать сплошную линию запрещено"
+    },
+    {
+     "uz": "Ha, agar qarshidan transport kelmayotgan bo‘lsa",
+     "ru": "Да, если нет встречных"
+    },
+    {
+     "uz": "Ha, agar yuk mashinasi 40 km/soatdan sekin ketsa",
+     "ru": "Да, если грузовик едет медленнее 40 км/ч"
+    },
+    {
+     "uz": "Ha, chunki yuk mashinasi sekin harakatlanuvchi transport",
+     "ru": "Да, грузовик — тихоходное ТС"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "uz": "Yaxlit bo‘ylama chiziq qarama-qarshi oqimlarni ajratadi, uni kesib o‘tish taqiqlanadi.",
+    "ru": "Сплошная линия разделяет встречные потоки, её пересекать нельзя."
+   },
+   "scene": {
+    "arms": [
+     "N",
+     "S"
+    ],
+    "center": "solid",
+    "vehicles": [
+     {
+      "id": "B",
+      "from": "S",
+      "to": "S",
+      "type": "truck"
+     },
+     {
+      "id": "A",
+      "from": "S",
+      "to": "pass",
+      "back": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "pic_21",
+   "topic": "maneuvers",
+   "q": {
+    "uz": "A haydovchisi yuk mashinasini quvib o‘tishi mumkinmi?",
+    "ru": "Может ли водитель A обогнать грузовик?"
+   },
+   "options": [
+    {
+     "uz": "Ha, qarshi tomon bo‘sh va manyovr xavfsiz bo‘lsa",
+     "ru": "Да, если встречная свободна и манёвр безопасен"
+    },
+    {
+     "uz": "Yo‘q, aholi punktida quvib o‘tish taqiqlanadi",
+     "ru": "Нет, в населённом пункте обгон запрещён"
+    },
+    {
+     "uz": "Yo‘q, uzuq chiziqni faqat burilish uchun kesib o‘tish mumkin",
+     "ru": "Нет, прерывистую можно пересекать только для поворота"
+    },
+    {
+     "uz": "Faqat yuk mashinasi o‘ngga ishora bersa",
+     "ru": "Только если грузовик показал поворот направо"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "uz": "Uzuq chiziqni xavfsizlikka ishonch hosil qilib kesib o‘tish mumkin.",
+    "ru": "Прерывистую линию можно пересекать, убедившись в безопасности."
+   },
+   "scene": {
+    "arms": [
+     "N",
+     "S"
+    ],
+    "center": "broken",
+    "vehicles": [
+     {
+      "id": "B",
+      "from": "S",
+      "to": "S",
+      "type": "truck"
+     },
+     {
+      "id": "A",
+      "from": "S",
+      "to": "pass",
+      "back": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "pic_22",
+   "topic": "special",
+   "q": {
+    "uz": "Temir yo‘l kesishmasida qayerda to‘xtash kerak?",
+    "ru": "Где нужно остановиться перед переездом?"
+   },
+   "options": [
+    {
+     "uz": "To‘xtash chizig‘ida yoki shlagbaumdan kamida 5 m oldin",
+     "ru": "У стоп-линии или не ближе 5 м до шлагбаума"
+    },
+    {
+     "uz": "Shlagbaumga taqab",
+     "ru": "Вплотную к шлагбауму"
+    },
+    {
+     "uz": "Birinchi relsdan 1 m oldin",
+     "ru": "За 1 м до первого рельса"
+    },
+    {
+     "uz": "Shlagbaumdan 50 m oldin",
+     "ru": "За 50 м до шлагбаума"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "uz": "To‘xtash chizig‘i bo‘lmasa, shlagbaumdan kamida 5 m (shlagbaum bo‘lmasa, yaqin relsdan kamida 10 m) oldin to‘xtaladi.",
+    "ru": "Без стоп-линии — не ближе 5 м до шлагбаума (без шлагбаума — 10 м до ближайшего рельса)."
+   },
+   "scene": {
+    "arms": [
+     "N",
+     "S"
+    ],
+    "railway": "down",
+    "vehicles": [
+     {
+      "id": "A",
+      "from": "S",
+      "to": "N"
+     }
+    ]
+   }
+  },
+  {
+   "id": "pic_23",
+   "topic": "special",
+   "q": {
+    "uz": "Shlagbaum ko‘tarilgan, lekin qizil chiroq miltillayapti. A nima qiladi?",
+    "ru": "Шлагбаум поднят, но мигает красный. Что делает A?"
+   },
+   "options": [
+    {
+     "uz": "To‘xtaydi va kutadi",
+     "ru": "Останавливается и ждёт"
+    },
+    {
+     "uz": "O‘tadi, shlagbaum ochiq",
+     "ru": "Проезжает, шлагбаум открыт"
+    },
+    {
+     "uz": "Tezlikni kamaytirib o‘tadi",
+     "ru": "Проезжает, снизив скорость"
+    },
+    {
+     "uz": "Poyezd ko‘rinmasa o‘tadi",
+     "ru": "Проезжает, если поезда не видно"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "uz": "Miltillovchi qizil chiroq shlagbaum holatidan qat’i nazar harakatni taqiqlaydi.",
+    "ru": "Мигающий красный запрещает движение независимо от положения шлагбаума."
+   },
+   "scene": {
+    "arms": [
+     "N",
+     "S"
+    ],
+    "railway": "down",
+    "vehicles": [
+     {
+      "id": "A",
+      "from": "S",
+      "to": "N"
+     }
+    ]
+   }
+  },
+  {
+   "id": "pic_24",
+   "topic": "signals",
+   "q": {
+    "uz": "A qaysi holatda harakatni boshlashi mumkin?",
+    "ru": "Когда A может начать движение?"
+   },
+   "options": [
+    {
+     "uz": "Yashil chiroq yonganda",
+     "ru": "Когда загорится зелёный"
+    },
+    {
+     "uz": "Hozir, qizil va sariq birga yonganda",
+     "ru": "Сейчас, при красном с жёлтым"
+    },
+    {
+     "uz": "Hozir, agar chorraha bo‘sh bo‘lsa",
+     "ru": "Сейчас, если перекрёсток пуст"
+    },
+    {
+     "uz": "Sariq o‘chishi bilan, yashilni kutmasdan",
+     "ru": "Как погаснет жёлтый, не дожидаясь зелёного"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "uz": "Qizil va sariq birga harakatni taqiqlaydi va yashil yonishidan ogohlantiradi.",
+    "ru": "Красный с жёлтым запрещают движение и предупреждают о включении зелёного."
+   },
+   "scene": {
+    "vehicles": [
+     {
+      "id": "A",
+      "from": "S",
+      "to": "N"
+     }
+    ],
+    "lights": {
+     "S": "red_yellow"
+    }
+   }
+  },
+  {
+   "id": "pic_25",
+   "topic": "special",
+   "q": {
+    "uz": "Piyoda o‘tish joyiga chiqdi. A nima qilishi kerak?",
+    "ru": "Пешеход вышел на переход. Что должен сделать A?"
+   },
+   "options": [
+    {
+     "uz": "Sekinlashib yoki to‘xtab, piyodaga yo‘l berishi",
+     "ru": "Снизить скорость или остановиться и пропустить"
+    },
+    {
+     "uz": "Piyoda qarshi qatorda bo‘lgani uchun o‘tib ketishi",
+     "ru": "Проехать, пешеход на встречной половине"
+    },
+    {
+     "uz": "Tovush signali bilan ogohlantirib o‘tishi",
+     "ru": "Предупредить сигналом и проехать"
+    },
+    {
+     "uz": "Chap tomondan aylanib o‘tishi",
+     "ru": "Объехать слева"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "uz": "Tartibga solinmagan o‘tish joyida haydovchi kesib o‘tayotgan piyodaga yo‘l berishi shart.",
+    "ru": "На нерегулируемом переходе водитель обязан уступить переходящим пешеходам."
+   },
+   "scene": {
+    "arms": [
+     "N",
+     "S"
+    ],
+    "crosswalks": [
+     "N"
+    ],
+    "peds": [
+     {
+      "at": "N",
+      "side": "W"
+     }
+    ],
+    "vehicles": [
+     {
+      "id": "A",
+      "from": "S",
+      "to": "N"
+     }
+    ],
+    "signs": [
+     {
+      "id": "i_crosswalk",
+      "at": "S"
+     }
+    ]
+   }
+  },
   {
    "id": "gen_01",
    "topic": "general",
    "q": {
-    "uz": "Yo‘l harakati qatnashchilari kimlar?",
-    "ru": "Кто является участниками дорожного движения?"
+    "uz": "Ishoralar zid bo‘lsa, qaysi biriga amal qilinadi?",
+    "ru": "Если сигналы противоречат друг другу, чему подчиняться?"
    },
    "options": [
     {
-     "uz": "Faqat haydovchilar",
-     "ru": "Только водители"
+     "uz": "Tartibga soluvchiga",
+     "ru": "Регулировщику"
     },
     {
-     "uz": "Haydovchilar, piyodalar va yo‘lovchilar",
-     "ru": "Водители, пешеходы и пассажиры"
+     "uz": "Svetoforga",
+     "ru": "Светофору"
     },
     {
-     "uz": "Faqat haydovchilar va piyodalar",
-     "ru": "Только водители и пешеходы"
+     "uz": "Vaqtinchalik belgilarga",
+     "ru": "Временным знакам"
     },
     {
-     "uz": "Faqat YHXX xodimlari",
-     "ru": "Только сотрудники ДПС"
+     "uz": "Yo‘l chiziqlariga",
+     "ru": "Разметке"
     }
    ],
-   "answer": 1,
+   "answer": 0,
    "explain": {
-    "uz": "Yo‘l harakatida haydovchi, piyoda va yo‘lovchi ishtirok etadi.",
-    "ru": "Участники движения: водители, пешеходы и пассажиры."
+    "uz": "Tartibga soluvchining ishoralari svetofor, belgilar va chiziqlardan ustun.",
+    "ru": "Сигналы регулировщика имеют приоритет над светофором, знаками и разметкой."
    }
   },
   {
    "id": "gen_02",
    "topic": "general",
    "q": {
-    "uz": "Kimning ishorasi eng yuqori ustuvorlikka ega?",
-    "ru": "Чьи сигналы имеют наивысший приоритет?"
+    "uz": "Svetofor ishlayotgan chorrahada «Asosiy yo‘l» belgisi o‘rnatilgan. Qaysi biriga amal qilasiz?",
+    "ru": "На перекрёстке работает светофор и установлен знак «Главная дорога». Чему следовать?"
    },
    "options": [
     {
-     "uz": "Svetoforning",
-     "ru": "Светофора"
+     "uz": "Svetoforga, imtiyoz belgilari hisobga olinmaydi",
+     "ru": "Светофору, знаки приоритета не учитываются"
     },
     {
-     "uz": "Yo‘l belgilarining",
-     "ru": "Дорожных знаков"
+     "uz": "Belgiga, u doimiy",
+     "ru": "Знаку, он постоянный"
     },
     {
-     "uz": "Tartibga soluvchining",
-     "ru": "Регулировщика"
+     "uz": "Ikkalasiga birga",
+     "ru": "Обоим вместе"
     },
     {
-     "uz": "Yo‘l chiziqlarining",
-     "ru": "Разметки"
+     "uz": "Kunduzi svetoforga, kechasi belgiga",
+     "ru": "Днём светофору, ночью знаку"
     }
    ],
-   "answer": 2,
+   "answer": 0,
    "explain": {
-    "uz": "Tartibga soluvchining ishoralari svetofor, belgilar va chiziqlardan ustun turadi.",
-    "ru": "Сигналы регулировщика важнее светофора, знаков и разметки."
+    "uz": "Svetofor ishlab turganda imtiyoz belgilari amal qilmaydi.",
+    "ru": "При работающем светофоре знаки приоритета не действуют."
    }
   },
   {
    "id": "gen_03",
    "topic": "general",
    "q": {
-    "uz": "Svetofor ishlayotgan chorrahada imtiyoz belgilari amal qiladimi?",
-    "ru": "Действуют ли знаки приоритета на перекрёстке с работающим светофором?"
+    "uz": "Doimiy belgi va sariq fonli vaqtinchalik belgi zid bo‘lsa, nima qilasiz?",
+    "ru": "Постоянный знак противоречит временному на жёлтом фоне. Как поступить?"
    },
    "options": [
     {
-     "uz": "Ha, har doim",
-     "ru": "Да, всегда"
+     "uz": "Vaqtinchalik belgiga amal qilaman",
+     "ru": "Следую временному знаку"
     },
     {
-     "uz": "Yo‘q, svetofor ishorasi ustun",
-     "ru": "Нет, главнее сигнал светофора"
+     "uz": "Doimiy belgiga amal qilaman",
+     "ru": "Следую постоянному знаку"
     },
     {
-     "uz": "Faqat kechasi",
-     "ru": "Только ночью"
+     "uz": "Qaysi biri yaqinroq bo‘lsa",
+     "ru": "Тому, что ближе"
+    },
+    {
+     "uz": "Qaysi biri qattiqroq cheklasa",
+     "ru": "Тому, что строже"
     }
    ],
-   "answer": 1,
-   "explain": {
-    "uz": "Svetofor ishlab turganda imtiyoz belgilari hisobga olinmaydi.",
-    "ru": "Пока светофор работает, знаки приоритета не учитываются."
-   }
-  },
-  {
-   "id": "gen_04",
-   "topic": "general",
-   "q": {
-    "uz": "Doimiy va vaqtinchalik (sariq fonli) belgilar zid bo‘lsa, qaysi biriga amal qilasiz?",
-    "ru": "Если постоянный и временный (на жёлтом фоне) знаки противоречат друг другу, чему следовать?"
-   },
-   "options": [
-    {
-     "uz": "Doimiy belgiga",
-     "ru": "Постоянному знаку"
-    },
-    {
-     "uz": "Vaqtinchalik belgiga",
-     "ru": "Временному знаку"
-    },
-    {
-     "uz": "O‘zingizga qulayiga",
-     "ru": "Тому, что удобнее"
-    }
-   ],
-   "answer": 1,
+   "answer": 0,
    "explain": {
     "uz": "Vaqtinchalik belgilar doimiylaridan ustun turadi.",
     "ru": "Временные знаки имеют приоритет над постоянными."
    }
   },
   {
-   "id": "gen_05",
+   "id": "gen_04",
    "topic": "general",
    "q": {
-    "uz": "Haydovchi qo‘lda telefon ushlab gaplashishi mumkinmi?",
-    "ru": "Может ли водитель разговаривать по телефону, держа его в руке?"
+    "uz": "Haydovchi harakatlanayotganda telefondan qanday foydalanishi mumkin?",
+    "ru": "Как водитель может пользоваться телефоном во время движения?"
    },
    "options": [
     {
-     "uz": "Ha, qisqa vaqt",
-     "ru": "Да, недолго"
+     "uz": "Faqat qo‘lni band qilmaydigan qurilma orqali",
+     "ru": "Только через устройство «свободные руки»"
     },
     {
-     "uz": "Faqat tirbandlikda",
-     "ru": "Только в пробке"
+     "uz": "Qo‘lda ushlab, lekin qisqa vaqt",
+     "ru": "В руке, но недолго"
     },
     {
-     "uz": "Yo‘q, faqat qo‘lni band qilmaydigan qurilma orqali",
-     "ru": "Нет, только через гарнитуру «свободные руки»"
+     "uz": "Faqat svetoforda to‘xtaganda qo‘lda",
+     "ru": "В руке, только стоя на светофоре"
+    },
+    {
+     "uz": "Faqat aholi punktidan tashqarida",
+     "ru": "Только вне населённых пунктов"
     }
    ],
-   "answer": 2,
+   "answer": 0,
    "explain": {
-    "uz": "Harakatlanayotganda telefonni qo‘lda ushlab foydalanish taqiqlanadi.",
-    "ru": "Во время движения пользоваться телефоном, держа его в руке, запрещено."
+    "uz": "12-band: telefonni qo‘lda ushlab foydalanish taqiqlanadi, hands-free bundan mustasno.",
+    "ru": "П. 12: пользоваться телефоном, держа его в руке, запрещено, кроме hands-free."
+   }
+  },
+  {
+   "id": "gen_05",
+   "topic": "general",
+   "q": {
+    "uz": "Qoidalarga ko‘ra «yomon ko‘rinish» qanday holat?",
+    "ru": "Что по Правилам считается «недостаточной видимостью»?"
+   },
+   "options": [
+    {
+     "uz": "Yo‘l 300 m dan kam masofada ko‘rinadi",
+     "ru": "Видимость дороги менее 300 м"
+    },
+    {
+     "uz": "Yo‘l 150 m dan kam masofada ko‘rinadi",
+     "ru": "Видимость менее 150 м"
+    },
+    {
+     "uz": "Yo‘l 500 m dan kam masofada ko‘rinadi",
+     "ru": "Видимость менее 500 м"
+    },
+    {
+     "uz": "Faqat tuman yoki yomg‘ir paytida",
+     "ru": "Только во время тумана или дождя"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "uz": "6-band: ko‘rinish 300 m dan kam bo‘lsa — yomon ko‘rinish.",
+    "ru": "П. 6: видимость менее 300 м — недостаточная."
    }
   },
   {
    "id": "gen_06",
    "topic": "general",
    "q": {
-    "uz": "Mast holatda transport vositasini boshqarish qachon mumkin?",
-    "ru": "Когда можно управлять транспортом в состоянии опьянения?"
+    "uz": "7 yoshdan 12 yoshgacha bolani yengil avtomobilda qanday tashish kerak?",
+    "ru": "Как перевозить ребёнка 7–12 лет в легковом автомобиле?"
    },
    "options": [
     {
-     "uz": "Hech qachon",
-     "ru": "Никогда"
+     "uz": "Xavfsizlik kamari va bolaga mos ushlab turuvchi moslama bilan",
+     "ru": "С ремнём и удерживающим устройством по росту"
     },
     {
-     "uz": "Agar oz ichgan bo‘lsa",
-     "ru": "Если выпил немного"
+     "uz": "Faqat maxsus bolalar o‘rindig‘ida, oldingi o‘rindiqda",
+     "ru": "Только в детском кресле на переднем сиденье"
     },
     {
-     "uz": "Qisqa masofaga",
-     "ru": "На короткое расстояние"
+     "uz": "Faqat orqa o‘rindiqda, kamarsiz",
+     "ru": "Только сзади, без ремня"
+    },
+    {
+     "uz": "Kattalar kamari bilan, qo‘shimcha moslamasiz",
+     "ru": "Взрослым ремнём без дополнительных устройств"
     }
    ],
    "answer": 0,
    "explain": {
-    "uz": "Har qanday darajadagi mastlik holatida boshqarish taqiqlanadi.",
-    "ru": "Управлять в любой степени опьянения запрещено."
+    "uz": "7 yoshgacha — maxsus bolalar o‘rindig‘i; 7–12 yosh — kamar va ushlab turuvchi moslama.",
+    "ru": "До 7 лет — детское кресло; 7–12 лет — ремень и удерживающее устройство."
    }
   },
   {
    "id": "gen_07",
    "topic": "general",
    "q": {
-    "uz": "Qorong‘ida majburiy to‘xtaganda yo‘lning qatnov qismiga chiqishdan oldin haydovchi nima qilishi kerak?",
-    "ru": "Что должен сделать водитель перед выходом на проезжую часть при вынужденной остановке в тёмное время?"
+    "uz": "Qorong‘ida majburiy to‘xtaganda haydovchi yo‘lga chiqishdan oldin nima qilishi shart?",
+    "ru": "Что обязан сделать водитель перед выходом на дорогу при вынужденной остановке в темноте?"
    },
    "options": [
     {
-     "uz": "Faqat avariya chiroqlarini yoqish",
-     "ru": "Только включить аварийку"
-    },
-    {
-     "uz": "Yorug‘lik qaytaruvchi nimcha (jilet) kiyish",
+     "uz": "Yorug‘lik qaytaruvchi nimcha kiyishi",
      "ru": "Надеть световозвращающий жилет"
     },
     {
-     "uz": "Hech narsa",
-     "ru": "Ничего"
+     "uz": "Faqat avariya chiroqlarini yoqishi",
+     "ru": "Только включить аварийку"
+    },
+    {
+     "uz": "Uzoqni yorituvchi chiroqni yoqishi",
+     "ru": "Включить дальний свет"
+    },
+    {
+     "uz": "Yo‘lovchilarni ham yo‘lga tushirishi",
+     "ru": "Высадить пассажиров на проезжую часть"
     }
    ],
-   "answer": 1,
+   "answer": 0,
    "explain": {
-    "uz": "Qorong‘ida yoki yomon ko‘rinishda yo‘lga chiqishda yorug‘lik qaytaruvchi nimcha kiyiladi.",
-    "ru": "В тёмное время или при плохой видимости нужно надеть световозвращающий жилет."
+    "uz": "11-band: qorong‘ida yoki yomon ko‘rinishda qatnov qismiga yorug‘lik qaytaruvchi nimchada chiqiladi.",
+    "ru": "П. 11: в тёмное время или при плохой видимости выходить на проезжую часть в световозвращающем жилете."
    }
   },
   {
    "id": "gen_08",
    "topic": "general",
    "q": {
-    "uz": "Yomon ko‘rinish deganda qaysi masofa tushuniladi?",
-    "ru": "Что считается недостаточной видимостью?"
+    "uz": "«To‘xtash» va «to‘xtab turish»ning farqi nimada?",
+    "ru": "Чем «остановка» отличается от «стоянки»?"
    },
    "options": [
     {
-     "uz": "Ko‘rinish 300 m dan kam",
-     "ru": "Видимость менее 300 м"
+     "uz": "To‘xtash 10 daqiqagacha, to‘xtab turish undan uzoq",
+     "ru": "Остановка до 10 минут, стоянка дольше"
     },
     {
-     "uz": "Ko‘rinish 1 km dan kam",
-     "ru": "Видимость менее 1 км"
+     "uz": "To‘xtash 5 daqiqagacha, to‘xtab turish undan uzoq",
+     "ru": "Остановка до 5 минут, стоянка дольше"
     },
     {
-     "uz": "Ko‘rinish 50 m dan kam",
-     "ru": "Видимость менее 50 м"
+     "uz": "To‘xtash 15 daqiqagacha, to‘xtab turish undan uzoq",
+     "ru": "Остановка до 15 минут, стоянка дольше"
+    },
+    {
+     "uz": "Farq faqat dvigatel o‘chirilganida",
+     "ru": "Разница только в том, заглушен ли двигатель"
     }
    ],
    "answer": 0,
    "explain": {
-    "uz": "Qoidalarga ko‘ra yo‘lning ko‘rinishi 300 metrdan kam bo‘lsa, bu yomon ko‘rinish hisoblanadi.",
-    "ru": "По Правилам видимость дороги менее 300 м считается недостаточной."
+    "uz": "6-band: to‘xtash — 10 daqiqagacha, to‘xtab turish — 10 daqiqadan ortiq.",
+    "ru": "П. 6: остановка — до 10 минут, стоянка — более 10 минут."
    }
   },
   {
    "id": "gen_09",
    "topic": "general",
    "q": {
-    "uz": "7 yoshgacha bo‘lgan bolani yengil avtomobilda qanday olib yurish kerak?",
-    "ru": "Как перевозить ребёнка младше 7 лет в легковом автомобиле?"
+    "uz": "Mast holatda boshqarish uchun qanday chegara belgilangan?",
+    "ru": "Какой допустимый предел опьянения для водителя?"
    },
    "options": [
     {
-     "uz": "Kattalarning tizzasida",
-     "ru": "На коленях у взрослого"
+     "uz": "Har qanday darajadagi mastlik taqiqlanadi",
+     "ru": "Запрещено в любой степени"
     },
     {
-     "uz": "Maxsus bolalar o‘rindig‘ida",
-     "ru": "В специальном детском кресле"
+     "uz": "Qonda 0,3 promillegacha",
+     "ru": "До 0,3 промилле в крови"
     },
     {
-     "uz": "Oldingi o‘rindiqda, kamarsiz",
-     "ru": "Впереди без ремня"
-    }
-   ],
-   "answer": 1,
-   "explain": {
-    "uz": "7 yoshgacha bolalar faqat maxsus bolalar o‘rindig‘ida tashiladi.",
-    "ru": "Детей до 7 лет перевозят только в специальном детском кресле."
-   }
-  },
-  {
-   "id": "sig_01",
-   "topic": "signals",
-   "q": {
-    "uz": "Sariq chiroq miltillab tursa, chorraha qanday hisoblanadi?",
-    "ru": "Как считается перекрёсток при мигающем жёлтом сигнале?"
-   },
-   "options": [
-    {
-     "uz": "Tartibga solingan",
-     "ru": "Регулируемым"
+     "uz": "Qonda 0,5 promillegacha",
+     "ru": "До 0,5 промилле в крови"
     },
     {
-     "uz": "Tartibga solinmagan, belgilar va qoidalar bo‘yicha o‘tiladi",
-     "ru": "Нерегулируемым, проезд по знакам и правилам"
-    },
-    {
-     "uz": "Yopiq",
-     "ru": "Закрытым"
-    }
-   ],
-   "answer": 1,
-   "explain": {
-    "uz": "Miltillovchi sariq chiroq tartibga solinmagan chorrahani bildiradi va ehtiyot bo‘lishga chaqiradi.",
-    "ru": "Мигающий жёлтый означает нерегулируемый перекрёсток и предупреждает об опасности."
-   }
-  },
-  {
-   "id": "sig_02",
-   "topic": "signals",
-   "q": {
-    "uz": "Yashil chiroq miltillasa, bu nimani bildiradi?",
-    "ru": "Что означает мигающий зелёный сигнал?"
-   },
-   "options": [
-    {
-     "uz": "Tezlikni oshiring",
-     "ru": "Ускорьтесь"
-    },
-    {
-     "uz": "Ruxsat vaqti tugayapti, tez orada taqiqlovchi ishora yonadi",
-     "ru": "Время разрешения истекает, скоро включится запрещающий сигнал"
-    },
-    {
-     "uz": "Svetofor buzilgan",
-     "ru": "Светофор неисправен"
-    }
-   ],
-   "answer": 1,
-   "explain": {
-    "uz": "Miltillovchi yashil ruxsat vaqti tugayotganini bildiradi.",
-    "ru": "Мигающий зелёный сообщает, что время разрешения истекает."
-   }
-  },
-  {
-   "id": "sig_03",
-   "topic": "signals",
-   "q": {
-    "uz": "Qizil va sariq chiroqlar bir vaqtda yonsa, nima qilasiz?",
-    "ru": "Что делать, если одновременно горят красный и жёлтый?"
-   },
-   "options": [
-    {
-     "uz": "Harakatni boshlayman",
-     "ru": "Начинаю движение"
-    },
-    {
-     "uz": "Kutib turaman: tez orada yashil yonadi",
-     "ru": "Жду: скоро включится зелёный"
-    },
-    {
-     "uz": "Orqaga qaytaman",
-     "ru": "Сдаю назад"
-    }
-   ],
-   "answer": 1,
-   "explain": {
-    "uz": "Qizil va sariq birga harakatni taqiqlaydi va yashil yonishidan xabar beradi.",
-    "ru": "Красный с жёлтым запрещают движение и предупреждают о включении зелёного."
-   }
-  },
-  {
-   "id": "sig_04",
-   "topic": "signals",
-   "q": {
-    "uz": "Tartibga soluvchi qo‘llarini yon tomonga yozgan. Uning chap va o‘ng tomonidan siz qayerga harakatlanishingiz mumkin?",
-    "ru": "Регулировщик вытянул руки в стороны. Куда можно ехать со стороны его левого и правого бока?"
-   },
-   "options": [
-    {
-     "uz": "Faqat chapga",
-     "ru": "Только налево"
-    },
-    {
-     "uz": "To‘g‘riga va o‘ngga",
-     "ru": "Прямо и направо"
-    },
-    {
-     "uz": "Hamma yo‘nalishda",
-     "ru": "Во всех направлениях"
-    },
-    {
-     "uz": "Harakat taqiqlanadi",
-     "ru": "Движение запрещено"
-    }
-   ],
-   "answer": 1,
-   "explain": {
-    "uz": "Yon tomondan relssiz transportga to‘g‘riga va o‘ngga ruxsat, ko‘krak va orqa tomondan esa taqiqlanadi.",
-    "ru": "С левого и правого бока безрельсовым ТС разрешено прямо и направо; со стороны груди и спины запрещено."
-   }
-  },
-  {
-   "id": "sig_05",
-   "topic": "signals",
-   "q": {
-    "uz": "Tartibga soluvchi qo‘lini yuqoriga ko‘targan. Bu nimani anglatadi?",
-    "ru": "Регулировщик поднял руку вверх. Что это означает?"
-   },
-   "options": [
-    {
-     "uz": "Hamma uchun harakat taqiqlanadi (to‘xtay olmaydiganlardan tashqari)",
-     "ru": "Движение запрещено всем (кроме тех, кто не успеет остановиться)"
-    },
-    {
-     "uz": "Faqat piyodalarga ruxsat",
-     "ru": "Разрешено только пешеходам"
-    },
-    {
-     "uz": "Faqat tramvayga ruxsat",
-     "ru": "Разрешено только трамваям"
+     "uz": "Faqat pivo ichilgan bo‘lsa ruxsat",
+     "ru": "Разрешено, если выпито только пиво"
     }
    ],
    "answer": 0,
    "explain": {
-    "uz": "Ko‘tarilgan qo‘l sariq chiroq kabi: favqulodda tormozlanmasdan to‘xtay olmaydiganlardan boshqa hamma to‘xtaydi.",
-    "ru": "Поднятая рука как жёлтый: останавливаются все, кроме тех, кто не может остановиться без экстренного торможения."
+    "uz": "Qoidalar har qanday darajadagi mastlikda boshqarishni taqiqlaydi.",
+    "ru": "Правила запрещают управление в любой степени опьянения."
    }
   },
   {
-   "id": "sig_06",
-   "topic": "signals",
+   "id": "gen_10",
+   "topic": "general",
    "q": {
-    "uz": "Yaxlit bo‘ylama chiziqni kesib o‘tish mumkinmi?",
-    "ru": "Можно ли пересекать сплошную продольную линию?"
+    "uz": "Yo‘l qoplamali va tuproq yo‘l kesishmasida qaysi yo‘l asosiy?",
+    "ru": "На пересечении дороги с покрытием и грунтовой какая главная?"
    },
    "options": [
     {
-     "uz": "Ha, quvib o‘tishda",
-     "ru": "Да, при обгоне"
+     "uz": "Qattiq qoplamali yo‘l",
+     "ru": "С твёрдым покрытием"
     },
     {
-     "uz": "Yo‘q, kesib o‘tish taqiqlanadi",
-     "ru": "Нет, пересекать запрещено"
+     "uz": "Kengroq yo‘l",
+     "ru": "Более широкая"
     },
     {
-     "uz": "Faqat kechasi",
-     "ru": "Только ночью"
-    }
-   ],
-   "answer": 1,
-   "explain": {
-    "uz": "Yaxlit chiziq qarama-qarshi oqimlarni ajratadi, uni kesib o‘tish taqiqlanadi.",
-    "ru": "Сплошная линия разделяет потоки, пересекать её запрещено."
-   }
-  },
-  {
-   "id": "sig_07",
-   "topic": "signals",
-   "q": {
-    "uz": "Uzuq-uzuq bo‘ylama chiziqni kesib o‘tish mumkinmi?",
-    "ru": "Можно ли пересекать прерывистую продольную линию?"
-   },
-   "options": [
-    {
-     "uz": "Ha, xavfsizlikka ishonch hosil qilib",
-     "ru": "Да, убедившись в безопасности"
+     "uz": "Transport ko‘proq yuradigan yo‘l",
+     "ru": "С более интенсивным движением"
     },
     {
-     "uz": "Yo‘q, hech qachon",
-     "ru": "Нет, никогда"
-    },
-    {
-     "uz": "Faqat avtobuslarga",
-     "ru": "Только автобусам"
+     "uz": "Ikkalasi teng, o‘ng qo‘l qoidasi",
+     "ru": "Равнозначны, правило правой руки"
     }
    ],
    "answer": 0,
-   "explain": {
-    "uz": "Uzuq chiziqni har ikki tomondan kesib o‘tishga ruxsat, lekin manyovr xavfsiz bo‘lishi kerak.",
-    "ru": "Прерывистую линию пересекать можно с обеих сторон, если манёвр безопасен."
-   }
-  },
-  {
-   "id": "sig_08",
-   "topic": "signals",
-   "q": {
-    "uz": "Asosiy qizil chiroq yonib turibdi, qo‘shimcha seksiyada esa o‘ngga yashil strelka. Nima qilish mumkin?",
-    "ru": "Горит красный, а в дополнительной секции — зелёная стрелка направо. Что можно сделать?"
-   },
-   "options": [
-    {
-     "uz": "O‘ngga yurish, boshqa yo‘nalishlardan kelayotganlarga yo‘l berib",
-     "ru": "Повернуть направо, уступив движущимся с других направлений"
-    },
-    {
-     "uz": "Hech qayerga yurmaslik",
-     "ru": "Никуда не ехать"
-    },
-    {
-     "uz": "To‘g‘riga yurish",
-     "ru": "Проехать прямо"
-    }
-   ],
-   "answer": 0,
-   "explain": {
-    "uz": "Qo‘shimcha seksiyadagi strelka bo‘yicha yurish mumkin, lekin boshqa yo‘nalishlardan kelayotganlarga yo‘l beriladi.",
-    "ru": "Можно ехать по стрелке, уступая дорогу ТС с других направлений."
-   }
-  },
-  {
-   "id": "sig_09",
-   "topic": "signals",
-   "q": {
-    "uz": "Avariya yorug‘lik ishorasi qachon yoqiladi?",
-    "ru": "Когда включается аварийная сигнализация?"
-   },
-   "options": [
-    {
-     "uz": "Majburiy to‘xtaganda va qarshi faralar ko‘zni qamashtirganda",
-     "ru": "При вынужденной остановке и при ослеплении фарами"
-    },
-    {
-     "uz": "Har gal to‘xtaganda",
-     "ru": "При каждой остановке"
-    },
-    {
-     "uz": "Faqat yomg‘irda",
-     "ru": "Только в дождь"
-    }
-   ],
-   "answer": 0,
-   "explain": {
-    "uz": "Majburiy to‘xtash, ko‘z qamashishi, YTH va shatakda olib ketilganda avariya ishorasi yoqiladi.",
-    "ru": "Аварийная сигнализация: при вынужденной остановке, ослеплении, ДТП и буксировке."
-   }
-  },
-  {
-   "id": "sig_10",
-   "topic": "signals",
-   "q": {
-    "uz": "Burilish ko‘rsatkichi qachon yoqiladi?",
-    "ru": "Когда включается указатель поворота?"
-   },
-   "options": [
-    {
-     "uz": "Manyovrdan oldin, oldindan",
-     "ru": "Заблаговременно, до начала манёвра"
-    },
-    {
-     "uz": "Manyovr tugagach",
-     "ru": "После манёвра"
-    },
-    {
-     "uz": "Faqat kechasi",
-     "ru": "Только ночью"
-    }
-   ],
-   "answer": 0,
-   "explain": {
-    "uz": "Ishora manyovr boshlanishidan oldin beriladi va u tugagach o‘chiriladi. Ishora imtiyoz bermaydi.",
-    "ru": "Сигнал подаётся заранее и выключается после манёвра. Он не даёт преимущества."
-   }
-  },
-  {
-   "id": "int_01",
-   "topic": "intersections",
-   "q": {
-    "uz": "Teng ahamiyatli yo‘llar chorrahasida kimga yo‘l berasiz?",
-    "ru": "Кому уступать на перекрёстке равнозначных дорог?"
-   },
-   "options": [
-    {
-     "uz": "Chapdan kelayotganga",
-     "ru": "Приближающемуся слева"
-    },
-    {
-     "uz": "O‘ngdan kelayotganga",
-     "ru": "Приближающемуся справа"
-    },
-    {
-     "uz": "Hech kimga",
-     "ru": "Никому"
-    },
-    {
-     "uz": "Kattaroq mashinaga",
-     "ru": "Большей машине"
-    }
-   ],
-   "answer": 1,
-   "explain": {
-    "uz": "Teng ahamiyatli chorrahada o‘ng tomondan yaqinlashayotgan transportga yo‘l beriladi.",
-    "ru": "На равнозначном перекрёстке уступают ТС, приближающимся справа."
-   }
-  },
-  {
-   "id": "int_02",
-   "topic": "intersections",
-   "q": {
-    "uz": "Teng ahamiyatli chorrahada tramvay va avtomobil. Kim birinchi o‘tadi?",
-    "ru": "Трамвай и автомобиль на равнозначном перекрёстке. Кто проезжает первым?"
-   },
-   "options": [
-    {
-     "uz": "Tramvay, harakat yo‘nalishidan qat’i nazar",
-     "ru": "Трамвай, независимо от направления движения"
-    },
-    {
-     "uz": "Avtomobil",
-     "ru": "Автомобиль"
-    },
-    {
-     "uz": "O‘ngdagi",
-     "ru": "Тот, кто справа"
-    }
-   ],
-   "answer": 0,
-   "explain": {
-    "uz": "Teng ahamiyatli yo‘llarda tramvay relssiz transportdan ustun turadi.",
-    "ru": "На равнозначных дорогах трамвай имеет преимущество перед безрельсовыми ТС."
-   }
-  },
-  {
-   "id": "int_03",
-   "topic": "intersections",
-   "q": {
-    "uz": "Yashil chiroqda chapga burilyapsiz. Qarshidan to‘g‘riga kelayotgan avtomobil bor. Nima qilasiz?",
-    "ru": "Вы поворачиваете налево на зелёный. Навстречу едет автомобиль прямо. Что делать?"
-   },
-   "options": [
-    {
-     "uz": "Birinchi buriman",
-     "ru": "Поворачиваю первым"
-    },
-    {
-     "uz": "Unga yo‘l beraman",
-     "ru": "Уступаю ему"
-    },
-    {
-     "uz": "Signal berib o‘taman",
-     "ru": "Сигналю и проезжаю"
-    }
-   ],
-   "answer": 1,
-   "explain": {
-    "uz": "Chapga burilish yoki qayrilib olishda qarshidan to‘g‘riga va o‘ngga kelayotganlarga yo‘l beriladi.",
-    "ru": "При повороте налево или развороте уступают встречным, едущим прямо и направо."
-   }
-  },
-  {
-   "id": "int_04",
-   "topic": "intersections",
-   "q": {
-    "uz": "Hovlidan (yondosh hududdan) yo‘lga chiqayotganda kimga yo‘l berasiz?",
-    "ru": "Кому уступать при выезде на дорогу с прилегающей территории (двора)?"
-   },
-   "options": [
-    {
-     "uz": "Faqat piyodalarga",
-     "ru": "Только пешеходам"
-    },
-    {
-     "uz": "Yo‘ldagi barcha transport va piyodalarga",
-     "ru": "Всем ТС и пешеходам на дороге"
-    },
-    {
-     "uz": "Hech kimga",
-     "ru": "Никому"
-    }
-   ],
-   "answer": 1,
-   "explain": {
-    "uz": "Yondosh hududdan chiqqan haydovchi yo‘lda harakatlanayotgan transport va piyodalarga yo‘l beradi.",
-    "ru": "Выезжающий с прилегающей территории уступает ТС и пешеходам на дороге."
-   }
-  },
-  {
-   "id": "int_05",
-   "topic": "intersections",
-   "q": {
-    "uz": "Siz «Asosiy yo‘l» belgisi bo‘ylab ketyapsiz. Ikkinchi darajali yo‘ldan chiqayotgan avtomobil kimga yo‘l berishi kerak?",
-    "ru": "Вы едете по главной дороге. Кто должен уступить при выезде со второстепенной?"
-   },
-   "options": [
-    {
-     "uz": "U sizga yo‘l beradi",
-     "ru": "Он уступает вам"
-    },
-    {
-     "uz": "Siz unga",
-     "ru": "Вы ему"
-    },
-    {
-     "uz": "Kim o‘ngda bo‘lsa",
-     "ru": "Кто справа"
-    }
-   ],
-   "answer": 0,
-   "explain": {
-    "uz": "Ikkinchi darajali yo‘ldagi haydovchi asosiy yo‘ldagilarga yo‘l beradi.",
-    "ru": "Водитель на второстепенной дороге уступает едущим по главной."
-   },
-   "sign": "p_main"
-  },
-  {
-   "id": "int_06",
-   "topic": "intersections",
-   "q": {
-    "uz": "Asfalt yo‘l va tuproq yo‘l kesishmasida qaysi yo‘l asosiy hisoblanadi?",
-    "ru": "На пересечении асфальтовой и грунтовой дороги какая дорога главная?"
-   },
-   "options": [
-    {
-     "uz": "Tuproq yo‘l",
-     "ru": "Грунтовая"
-    },
-    {
-     "uz": "Qattiq qoplamali (asfalt) yo‘l",
-     "ru": "С твёрдым покрытием (асфальт)"
-    },
-    {
-     "uz": "Ikkalasi teng",
-     "ru": "Равнозначны"
-    }
-   ],
-   "answer": 1,
    "explain": {
     "uz": "Qattiq qoplamali yo‘l tuproq yo‘lga nisbatan asosiy hisoblanadi.",
     "ru": "Дорога с твёрдым покрытием главная по отношению к грунтовой."
    }
   },
   {
-   "id": "int_07",
-   "topic": "intersections",
+   "id": "sig_01",
+   "topic": "signals",
    "q": {
-    "uz": "Chorrahada tirbandlik bo‘lsa va o‘tib ketolmasangiz, chorrahaga kirish mumkinmi?",
-    "ru": "Можно ли въезжать на перекрёсток, если за ним затор?"
+    "uz": "Sariq chiroq miltillab tursa, chorrahadan qanday o‘tiladi?",
+    "ru": "Как проезжать перекрёсток при мигающем жёлтом?"
    },
    "options": [
     {
-     "uz": "Ha, yashil yonsa",
-     "ru": "Да, если зелёный"
+     "uz": "Tartibga solinmagan chorraha sifatida, belgilar va qoidalar bo‘yicha",
+     "ru": "Как нерегулируемый, по знакам и правилам"
     },
     {
-     "uz": "Yo‘q, ko‘ndalang harakatga to‘sqinlik qilsangiz",
-     "ru": "Нет, если создадите помеху поперечному движению"
+     "uz": "Tartibga solingan sifatida, ruxsat bor",
+     "ru": "Как регулируемый, движение разрешено"
     },
     {
-     "uz": "Ha, avariya chiroqlari bilan",
-     "ru": "Да, с аварийкой"
+     "uz": "To‘xtab, keyin yashilni kutib",
+     "ru": "Остановиться и ждать зелёного"
+    },
+    {
+     "uz": "Faqat asosiy yo‘ldagilar o‘tadi",
+     "ru": "Проезжают только с главной"
     }
    ],
-   "answer": 1,
+   "answer": 0,
    "explain": {
-    "uz": "Tirbandlik sababli chorrahada to‘xtab qolib, ko‘ndalang harakatga to‘siq bo‘ladigan bo‘lsa, chorrahaga kirish taqiqlanadi.",
-    "ru": "Запрещено выезжать на перекрёсток, если из-за затора вы остановитесь и помешаете поперечному движению."
+    "uz": "Miltillovchi sariq — chorraha tartibga solinmagan, ehtiyot bo‘ling.",
+    "ru": "Мигающий жёлтый — перекрёсток нерегулируемый, будьте внимательны."
    }
   },
   {
-   "id": "int_08",
-   "topic": "intersections",
+   "id": "sig_02",
+   "topic": "signals",
    "q": {
-    "uz": "Mana shu belgi oldida nima qilish shart?",
-    "ru": "Что обязательно сделать перед этим знаком?"
+    "uz": "Yashil chiroq miltillay boshladi. Bu nimani bildiradi?",
+    "ru": "Зелёный начал мигать. Что это означает?"
    },
    "options": [
     {
-     "uz": "Sekinlashish",
-     "ru": "Сбавить скорость"
+     "uz": "Ruxsat vaqti tugayapti, tez orada taqiqlovchi ishora yonadi",
+     "ru": "Время разрешения истекает, скоро запрещающий сигнал"
     },
     {
-     "uz": "To‘xtash chizig‘i oldida to‘xtash va yo‘l berish",
-     "ru": "Остановиться у стоп-линии и уступить"
+     "uz": "Faqat piyodalarga ruxsat",
+     "ru": "Разрешено только пешеходам"
     },
     {
-     "uz": "Signal berish",
-     "ru": "Подать сигнал"
+     "uz": "Faqat to‘g‘riga yurish mumkin",
+     "ru": "Можно ехать только прямо"
+    },
+    {
+     "uz": "Svetofor tungi rejimga o‘tmoqda",
+     "ru": "Светофор переходит в ночной режим"
     }
    ],
-   "answer": 1,
+   "answer": 0,
    "explain": {
-    "uz": "«STOP» belgisida harakat qanday bo‘lishidan qat’i nazar to‘xtash shart.",
-    "ru": "У знака «STOP» остановка обязательна в любом случае."
+    "uz": "Miltillovchi yashil ruxsat vaqti tugayotganini bildiradi.",
+    "ru": "Мигающий зелёный сообщает об окончании времени разрешения."
+   }
+  },
+  {
+   "id": "sig_03",
+   "topic": "signals",
+   "q": {
+    "uz": "Tartibga soluvchi qo‘llarini yon tomonga yozgan. Uning CHAP yoki O‘NG tomonidan relssiz transport qayerga yurishi mumkin?",
+    "ru": "Регулировщик вытянул руки в стороны. Куда могут ехать безрельсовые ТС с его ЛЕВОГО или ПРАВОГО бока?"
    },
-   "sign": "p_stop"
+   "options": [
+    {
+     "uz": "To‘g‘riga va o‘ngga",
+     "ru": "Прямо и направо"
+    },
+    {
+     "uz": "Faqat to‘g‘riga",
+     "ru": "Только прямо"
+    },
+    {
+     "uz": "Hamma yo‘nalishga",
+     "ru": "Во всех направлениях"
+    },
+    {
+     "uz": "To‘g‘riga va chapga",
+     "ru": "Прямо и налево"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "uz": "Yon tomondan — to‘g‘riga va o‘ngga; ko‘krak va orqa tomondan — harakat taqiqlanadi.",
+    "ru": "С боков — прямо и направо; со стороны груди и спины — движение запрещено."
+   }
+  },
+  {
+   "id": "sig_04",
+   "topic": "signals",
+   "q": {
+    "uz": "Tartibga soluvchi o‘ng qo‘lini oldinga cho‘zgan. Uning ORQA tomonidan kelayotgan haydovchi nima qiladi?",
+    "ru": "Регулировщик вытянул правую руку вперёд. Что делает водитель, подъезжающий со стороны его СПИНЫ?"
+   },
+   "options": [
+    {
+     "uz": "To‘xtaydi: orqa tomondan harakat taqiqlanadi",
+     "ru": "Останавливается: со стороны спины движение запрещено"
+    },
+    {
+     "uz": "Faqat o‘ngga burilishi mumkin",
+     "ru": "Может повернуть только направо"
+    },
+    {
+     "uz": "To‘g‘riga yurishi mumkin",
+     "ru": "Может ехать прямо"
+    },
+    {
+     "uz": "Hamma yo‘nalishga yurishi mumkin",
+     "ru": "Может ехать во всех направлениях"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "uz": "Qo‘l oldinga cho‘zilganda orqa va o‘ng tomondan harakat taqiqlanadi.",
+    "ru": "При вытянутой вперёд руке со стороны спины и правого бока движение запрещено."
+   }
+  },
+  {
+   "id": "sig_05",
+   "topic": "signals",
+   "q": {
+    "uz": "Tartibga soluvchi qo‘lini yuqoriga ko‘tardi. Kimga harakatlanishga ruxsat?",
+    "ru": "Регулировщик поднял руку вверх. Кому разрешено движение?"
+   },
+   "options": [
+    {
+     "uz": "Favqulodda tormozlanmasdan to‘xtay olmaydigan haydovchilarga",
+     "ru": "Водителям, которые не могут остановиться без экстренного торможения"
+    },
+    {
+     "uz": "Faqat tramvaylarga",
+     "ru": "Только трамваям"
+    },
+    {
+     "uz": "Faqat o‘ngga burilayotganlarga",
+     "ru": "Только поворачивающим направо"
+    },
+    {
+     "uz": "Faqat piyodalarga",
+     "ru": "Только пешеходам"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "uz": "Ko‘tarilgan qo‘l sariq chiroq kabi: favqulodda tormozlanmasdan to‘xtay olmaydiganlargina davom etadi.",
+    "ru": "Поднятая рука — как жёлтый: продолжают только не успевающие остановиться без экстренного торможения."
+   }
+  },
+  {
+   "id": "sig_06",
+   "topic": "signals",
+   "q": {
+    "uz": "Asosiy qizil chiroq va qo‘shimcha seksiyada yashil strelka yonmoqda. Strelka bo‘yicha yurganda nima qilasiz?",
+    "ru": "Горит красный и зелёная стрелка в дополнительной секции. Что делать при движении по стрелке?"
+   },
+   "options": [
+    {
+     "uz": "Boshqa yo‘nalishlardan kelayotgan transportga yo‘l beraman",
+     "ru": "Уступить ТС с других направлений"
+    },
+    {
+     "uz": "Imtiyoz menda, hech kimga yo‘l bermayman",
+     "ru": "Преимущество у меня, никому не уступаю"
+    },
+    {
+     "uz": "Faqat piyodalarga yo‘l beraman",
+     "ru": "Уступаю только пешеходам"
+    },
+    {
+     "uz": "Faqat tramvayga yo‘l beraman",
+     "ru": "Уступаю только трамваю"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "uz": "Qo‘shimcha seksiya strelkasi bo‘yicha harakatlanganda boshqa yo‘nalishlardagilarga yo‘l beriladi.",
+    "ru": "Двигаясь по дополнительной стрелке, уступают ТС других направлений."
+   }
+  },
+  {
+   "id": "sig_07",
+   "topic": "signals",
+   "q": {
+    "uz": "Burilish ko‘rsatkichini yoqish sizga imtiyoz beradimi?",
+    "ru": "Даёт ли включённый указатель поворота преимущество?"
+   },
+   "options": [
+    {
+     "uz": "Yo‘q, ishora imtiyoz bermaydi va ehtiyotkorlikdan ozod qilmaydi",
+     "ru": "Нет, сигнал не даёт преимущества и не освобождает от мер предосторожности"
+    },
+    {
+     "uz": "Ha, agar ishora oldindan berilgan bo‘lsa",
+     "ru": "Да, если подан заранее"
+    },
+    {
+     "uz": "Ha, faqat qator almashtirishda",
+     "ru": "Да, только при перестроении"
+    },
+    {
+     "uz": "Ha, aholi punktidan tashqarida",
+     "ru": "Да, вне населённых пунктов"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "uz": "Ishora berish haydovchiga imtiyoz bermaydi.",
+    "ru": "Подача сигнала не даёт водителю преимущества."
+   }
+  },
+  {
+   "id": "sig_08",
+   "topic": "signals",
+   "q": {
+    "uz": "Avariya yorug‘lik ishorasini qaysi holatda yoqish SHART EMAS?",
+    "ru": "В каком случае включать аварийную сигнализацию НЕ требуется?"
+   },
+   "options": [
+    {
+     "uz": "Yo‘lovchini tushirish uchun ruxsat etilgan joyda qisqa to‘xtaganda",
+     "ru": "При кратковременной остановке в разрешённом месте для высадки пассажира"
+    },
+    {
+     "uz": "YTH sodir bo‘lganda",
+     "ru": "При ДТП"
+    },
+    {
+     "uz": "Qarshi faralar ko‘zni qamashtirganda",
+     "ru": "При ослеплении фарами"
+    },
+    {
+     "uz": "Shatakka olinganda",
+     "ru": "При буксировке (на буксируемом ТС)"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "uz": "Avariya ishorasi YTH, majburiy to‘xtash, ko‘z qamashishi va shatakda yoqiladi; oddiy to‘xtashda shart emas.",
+    "ru": "Аварийка: ДТП, вынужденная остановка, ослепление, буксировка; при обычной остановке не требуется."
+   }
   },
   {
    "id": "man_01",
    "topic": "maneuvers",
    "q": {
-    "uz": "Aholi punktida eng yuqori ruxsat etilgan tezlik qancha (agar belgi bo‘lmasa)?",
-    "ru": "Какая максимальная скорость в населённом пункте (если нет знаков)?"
+    "uz": "Belgi bo‘lmasa, aholi punktida eng yuqori tezlik qancha?",
+    "ru": "Какая максимальная скорость в населённом пункте при отсутствии знаков?"
    },
    "options": [
     {
-     "uz": "60 km/soat",
-     "ru": "60 км/ч"
-    },
-    {
      "uz": "70 km/soat",
      "ru": "70 км/ч"
+    },
+    {
+     "uz": "60 km/soat",
+     "ru": "60 км/ч"
     },
     {
      "uz": "80 km/soat",
      "ru": "80 км/ч"
     },
     {
-     "uz": "90 km/soat",
-     "ru": "90 км/ч"
+     "uz": "50 km/soat",
+     "ru": "50 км/ч"
     }
    ],
-   "answer": 1,
+   "answer": 0,
    "explain": {
     "uz": "O‘zbekistonda aholi punktlarida tezlik 70 km/soatdan oshmasligi kerak.",
-    "ru": "В Узбекистане в населённых пунктах скорость не выше 70 км/ч."
+    "ru": "В Узбекистане в населённых пунктах — не более 70 км/ч."
    }
   },
   {
    "id": "man_02",
    "topic": "maneuvers",
    "q": {
-    "uz": "Maktab yoki bog‘cha yaqinida (300 m ichida) tezlik qancha bilan cheklangan?",
-    "ru": "Каково ограничение у школы или детского сада (в пределах 300 м)?"
+    "uz": "Maktab yoki bog‘cha atrofida (300 m oralig‘ida) tezlik qancha bilan cheklangan?",
+    "ru": "Какое ограничение скорости у школ и детсадов (в пределах 300 м)?"
    },
    "options": [
     {
-     "uz": "20 km/soat",
-     "ru": "20 км/ч"
-    },
-    {
      "uz": "30 km/soat",
      "ru": "30 км/ч"
+    },
+    {
+     "uz": "20 km/soat",
+     "ru": "20 км/ч"
     },
     {
      "uz": "40 km/soat",
@@ -805,142 +1848,162 @@
      "ru": "50 км/ч"
     }
    ],
-   "answer": 1,
+   "answer": 0,
    "explain": {
-    "uz": "Ta’lim muassasalari yaqinida 300 m oralig‘ida tezlik 30 km/soat.",
-    "ru": "Возле школ и детсадов в пределах 300 м скорость 30 км/ч."
+    "uz": "Ta’lim muassasalari yaqinida 300 m oralig‘ida — 30 km/soat.",
+    "ru": "У образовательных учреждений в пределах 300 м — 30 км/ч."
    }
   },
   {
    "id": "man_03",
    "topic": "maneuvers",
    "q": {
-    "uz": "Turar joy dahasida (hovlilarda) tezlik qancha bo‘lishi kerak?",
-    "ru": "Какая скорость в жилой зоне (во дворах)?"
+    "uz": "Turar joy dahasida va hovlilarda tezlik qancha?",
+    "ru": "Какая скорость в жилой зоне и во дворах?"
    },
    "options": [
+    {
+     "uz": "20 km/soat",
+     "ru": "20 км/ч"
+    },
     {
      "uz": "10 km/soat",
      "ru": "10 км/ч"
     },
     {
-     "uz": "20 km/soat",
-     "ru": "20 км/ч"
+     "uz": "30 km/soat",
+     "ru": "30 км/ч"
     },
     {
      "uz": "40 km/soat",
      "ru": "40 км/ч"
     }
    ],
-   "answer": 1,
+   "answer": 0,
    "explain": {
-    "uz": "Turar joy dahalarida va hovlilarda tezlik 20 km/soatdan oshmasligi kerak.",
-    "ru": "В жилых зонах и дворах скорость не выше 20 км/ч."
+    "uz": "Turar joy dahalari va hovlilarda — 20 km/soatdan oshmasligi kerak.",
+    "ru": "В жилых зонах и дворах — не более 20 км/ч."
    }
   },
   {
    "id": "man_04",
    "topic": "maneuvers",
    "q": {
-    "uz": "Qatorni almashtirishda kimga yo‘l berasiz?",
-    "ru": "Кому уступать при перестроении?"
+    "uz": "Aholi punktidan tashqarida yengil avtomobil uchun eng yuqori tezlik qancha (belgi bo‘lmasa)?",
+    "ru": "Максимальная скорость легкового автомобиля вне населённого пункта (без знаков)?"
    },
    "options": [
     {
-     "uz": "Qatorini o‘zgartirmasdan shu qatorda ketayotganlarga",
-     "ru": "Едущим в попутном направлении без перестроения"
+     "uz": "100 km/soat",
+     "ru": "100 км/ч"
     },
     {
-     "uz": "Hech kimga",
-     "ru": "Никому"
+     "uz": "90 km/soat",
+     "ru": "90 км/ч"
     },
     {
-     "uz": "Faqat avtobuslarga",
-     "ru": "Только автобусам"
+     "uz": "110 km/soat",
+     "ru": "110 км/ч"
+    },
+    {
+     "uz": "120 km/soat",
+     "ru": "120 км/ч"
     }
    ],
    "answer": 0,
    "explain": {
-    "uz": "Qator almashtirishda o‘sha qatorda yo‘nalishini o‘zgartirmasdan ketayotganlarga yo‘l beriladi.",
-    "ru": "При перестроении уступают ТС, движущимся попутно без изменения направления."
+    "uz": "Aholi punktidan tashqarida yengil avtomobillar uchun 100 km/soat.",
+    "ru": "Вне населённых пунктов для легковых автомобилей — 100 км/ч."
    }
   },
   {
    "id": "man_05",
    "topic": "maneuvers",
    "q": {
-    "uz": "Qayerda qayrilib olish taqiqlanadi?",
-    "ru": "Где запрещён разворот?"
+    "uz": "Qator almashtirayotganda kimga yo‘l berasiz?",
+    "ru": "Кому уступать при перестроении?"
    },
    "options": [
     {
-     "uz": "Piyodalar o‘tish joyida, tunnelda, ko‘prikda va temir yo‘l kesishmasida",
-     "ru": "На пешеходных переходах, в тоннелях, на мостах и ж/д переездах"
+     "uz": "O‘sha qatorda yo‘nalishini o‘zgartirmasdan ketayotganlarga",
+     "ru": "Движущимся попутно по той полосе без изменения направления"
     },
     {
-     "uz": "Har qanday chorrahada",
-     "ru": "На любом перекрёстке"
+     "uz": "Faqat o‘ng tomondagilarga",
+     "ru": "Только тем, кто справа"
     },
     {
-     "uz": "Faqat avtomagistralda",
-     "ru": "Только на автомагистрали"
+     "uz": "Faqat orqadan tezroq kelayotganlarga",
+     "ru": "Только тем, кто догоняет быстрее"
+    },
+    {
+     "uz": "Hech kimga, agar ishora bergan bo‘lsam",
+     "ru": "Никому, если подал сигнал"
     }
    ],
    "answer": 0,
    "explain": {
-    "uz": "Qoidalarning 62-bandi: piyodalar o‘tish joylari, tunnellar, ko‘priklar (va ularning ostida), temir yo‘l kesishmalari, ko‘rinish 100 m dan kam joylar.",
-    "ru": "П. 62: пешеходные переходы, тоннели, мосты (и под ними), ж/д переезды, места с видимостью менее 100 м."
+    "uz": "Qator almashtirishda yo‘nalishini o‘zgartirmasdan ketayotganlarga yo‘l beriladi.",
+    "ru": "При перестроении уступают попутным ТС, движущимся без изменения направления."
    }
   },
   {
    "id": "man_06",
    "topic": "maneuvers",
    "q": {
-    "uz": "Qaysi tomondan quvib o‘tiladi?",
-    "ru": "С какой стороны выполняется обгон?"
+    "uz": "Qayerda qayrilib olish TAQIQLANMAYDI?",
+    "ru": "Где разворот НЕ запрещён?"
    },
    "options": [
     {
-     "uz": "Chapdan",
-     "ru": "Слева"
+     "uz": "Teng ahamiyatli chorrahada, belgi bo‘lmasa",
+     "ru": "На равнозначном перекрёстке без запрещающих знаков"
     },
     {
-     "uz": "O‘ngdan",
-     "ru": "Справа"
+     "uz": "Ko‘prik ustida",
+     "ru": "На мосту"
     },
     {
-     "uz": "Qaysi tomoni bo‘sh bo‘lsa",
-     "ru": "С любой свободной"
+     "uz": "Piyodalar o‘tish joyida",
+     "ru": "На пешеходном переходе"
+    },
+    {
+     "uz": "Ko‘rinish 100 m dan kam joyda",
+     "ru": "При видимости менее 100 м"
     }
    ],
    "answer": 0,
    "explain": {
-    "uz": "Quvib o‘tish faqat chap tomondan bajariladi.",
-    "ru": "Обгон выполняется только слева."
+    "uz": "62-band: piyodalar o‘tish joyi, tunnel, ko‘prik (va osti), temir yo‘l kesishmasi va ko‘rinish 100 m dan kam joylarda taqiqlanadi.",
+    "ru": "П. 62: запрещён на переходах, в тоннелях, на мостах и под ними, на переездах и при видимости менее 100 м."
    }
   },
   {
    "id": "man_07",
    "topic": "maneuvers",
    "q": {
-    "uz": "Oldingi avtomobil chapga burilish ishorasini bergan bo‘lsa, uni quvib o‘tish mumkinmi?",
-    "ru": "Можно ли обгонять автомобиль, подавший сигнал поворота налево?"
+    "uz": "Oldingi avtomobil chapga burilish ishorasini berdi. Uni quvib o‘tish mumkinmi?",
+    "ru": "Впереди идущий подал сигнал поворота налево. Можно ли его обгонять?"
    },
    "options": [
-    {
-     "uz": "Ha, tez bajarsa",
-     "ru": "Да, если быстро"
-    },
     {
      "uz": "Yo‘q",
      "ru": "Нет"
     },
     {
-     "uz": "Ha, chap tomondan",
-     "ru": "Да, слева"
+     "uz": "Ha, chap tomondan, tez bajarsa",
+     "ru": "Да, слева, если быстро"
+    },
+    {
+     "uz": "Ha, agar u hali burilmagan bo‘lsa",
+     "ru": "Да, если он ещё не начал поворот"
+    },
+    {
+     "uz": "Ha, aholi punktidan tashqarida",
+     "ru": "Да, вне населённых пунктов"
     }
    ],
-   "answer": 1,
+   "answer": 0,
    "explain": {
     "uz": "Oldingi transport chapga burilish ishorasini bergan bo‘lsa, quvib o‘tish taqiqlanadi.",
     "ru": "Обгон запрещён, если впереди идущий подал сигнал поворота налево."
@@ -950,8 +2013,8 @@
    "id": "man_08",
    "topic": "maneuvers",
    "q": {
-    "uz": "Sizni quvib o‘tishayotganda nima qilish taqiqlanadi?",
-    "ru": "Что запрещено, когда вас обгоняют?"
+    "uz": "Sizni quvib o‘tishmoqda. Nima taqiqlanadi?",
+    "ru": "Вас обгоняют. Что запрещено?"
    },
    "options": [
     {
@@ -963,38 +2026,46 @@
      "ru": "Снижать скорость"
     },
     {
-     "uz": "O‘ngroqqa olish",
-     "ru": "Принять правее"
+     "uz": "O‘ng tomonga yaqinroq olish",
+     "ru": "Принимать правее"
+    },
+    {
+     "uz": "Burilish ishorasini yoqish",
+     "ru": "Включать указатель поворота"
     }
    ],
    "answer": 0,
    "explain": {
     "uz": "Quvib o‘tilayotgan haydovchi tezlikni oshirmasligi va to‘sqinlik qilmasligi kerak.",
-    "ru": "Обгоняемому водителю запрещено повышать скорость или мешать обгону."
+    "ru": "Обгоняемому запрещено повышать скорость или мешать обгону."
    }
   },
   {
    "id": "man_09",
    "topic": "maneuvers",
    "q": {
-    "uz": "Piyodalar o‘tish joyidan qancha masofada to‘xtash taqiqlanadi?",
-    "ru": "На каком расстоянии от пешеходного перехода запрещена остановка?"
+    "uz": "Piyodalar o‘tish joyi oldida to‘xtash qanday masofada taqiqlanadi?",
+    "ru": "На каком расстоянии перед пешеходным переходом запрещена остановка?"
    },
    "options": [
     {
-     "uz": "1 m gacha",
-     "ru": "Ближе 1 м"
+     "uz": "O‘tish joyida va undan 5 m yaqinroqda",
+     "ru": "На переходе и ближе 5 м перед ним"
     },
     {
-     "uz": "5 m gacha",
-     "ru": "Ближе 5 м"
+     "uz": "O‘tish joyida va undan 10 m yaqinroqda",
+     "ru": "На переходе и ближе 10 м"
     },
     {
-     "uz": "25 m gacha",
-     "ru": "Ближе 25 м"
+     "uz": "O‘tish joyida va undan 15 m yaqinroqda",
+     "ru": "На переходе и ближе 15 м"
+    },
+    {
+     "uz": "Faqat o‘tish joyining o‘zida",
+     "ru": "Только на самом переходе"
     }
    ],
-   "answer": 1,
+   "answer": 0,
    "explain": {
     "uz": "Piyodalar o‘tish joyida va undan 5 m yaqinroqda to‘xtash taqiqlanadi.",
     "ru": "Остановка запрещена на переходе и ближе 5 м перед ним."
@@ -1004,54 +2075,62 @@
    "id": "man_10",
    "topic": "maneuvers",
    "q": {
-    "uz": "To‘xtash bilan to‘xtab turishning farqi nima?",
-    "ru": "Чем остановка отличается от стоянки?"
+    "uz": "Yo‘nalishli transport bekati belgisidan qancha masofada to‘xtash taqiqlanadi?",
+    "ru": "На каком расстоянии от знака остановки маршрутных ТС запрещена остановка?"
    },
    "options": [
     {
-     "uz": "To‘xtash — 10 daqiqagacha (odam chiqarish/yuk ortish uchun), to‘xtab turish — undan uzoq",
-     "ru": "Остановка — до 10 минут (для посадки/погрузки), стоянка — дольше"
+     "uz": "15 m dan yaqin",
+     "ru": "Ближе 15 м"
     },
     {
-     "uz": "Farqi yo‘q",
-     "ru": "Разницы нет"
+     "uz": "5 m dan yaqin",
+     "ru": "Ближе 5 м"
     },
     {
-     "uz": "To‘xtash — faqat svetoforda",
-     "ru": "Остановка — только у светофора"
+     "uz": "10 m dan yaqin",
+     "ru": "Ближе 10 м"
+    },
+    {
+     "uz": "30 m dan yaqin",
+     "ru": "Ближе 30 м"
     }
    ],
    "answer": 0,
    "explain": {
-    "uz": "Qoidalarning 6-bandida: to‘xtash 10 daqiqagacha, to‘xtab turish esa undan uzoq bo‘ladi.",
-    "ru": "По п. 6 Правил: остановка — до 10 минут, стоянка — дольше."
+    "uz": "Bekat belgisidan 15 m yaqinroqda to‘xtash taqiqlanadi (yo‘lovchi olish/tushirishdan tashqari, agar bu yo‘nalishli transportga xalaqit bermasa).",
+    "ru": "Ближе 15 м от знака остановки маршрутных ТС останавливаться запрещено."
    }
   },
   {
    "id": "man_11",
    "topic": "maneuvers",
    "q": {
-    "uz": "Shu belgi bilan qayerda to‘xtab turish (parking) mumkin emas?",
-    "ru": "Где этот знак запрещает стоянку?"
+    "uz": "Taqiqlovchi belgi (masalan, «To‘xtab turish taqiqlangan») qayergacha amal qiladi?",
+    "ru": "До какого места действует запрещающий знак (например, «Стоянка запрещена»)?"
    },
    "options": [
     {
-     "uz": "Belgidan keyingi eng yaqin chorrahagacha",
-     "ru": "От знака до ближайшего перекрёстка"
+     "uz": "Belgi ortidagi eng yaqin chorrahagacha",
+     "ru": "До ближайшего перекрёстка за знаком"
     },
     {
-     "uz": "Faqat belgi yonida",
-     "ru": "Только у знака"
+     "uz": "Belgidan 100 m gacha",
+     "ru": "100 м от знака"
     },
     {
-     "uz": "Butun shahar bo‘ylab",
-     "ru": "По всему городу"
+     "uz": "Aholi punkti oxirigacha",
+     "ru": "До конца населённого пункта"
+    },
+    {
+     "uz": "Keyingi bekatgacha",
+     "ru": "До следующей остановки"
     }
    ],
    "answer": 0,
    "explain": {
-    "uz": "Taqiqlovchi belgilar ular o‘rnatilgan joydan eng yaqin chorrahagacha amal qiladi.",
-    "ru": "Запрещающие знаки действуют от места установки до ближайшего перекрёстка."
+    "uz": "Taqiqlovchi belgilar ortidagi eng yaqin chorrahagacha (aholi punktida chorraha bo‘lmasa — punkt oxirigacha) amal qiladi.",
+    "ru": "Запрещающие знаки действуют до ближайшего перекрёстка за ними."
    },
    "sign": "x_no_parking"
   },
@@ -1059,7 +2138,7 @@
    "id": "man_12",
    "topic": "maneuvers",
    "q": {
-    "uz": "Orqaga harakatlanish qayerda taqiqlanadi?",
+    "uz": "Qayerda orqaga harakatlanish taqiqlanadi?",
     "ru": "Где запрещено движение задним ходом?"
    },
    "options": [
@@ -1068,260 +2147,205 @@
      "ru": "На перекрёстках и пешеходных переходах"
     },
     {
-     "uz": "Hovlida",
-     "ru": "Во дворе"
+     "uz": "Bir tomonlama yo‘lda har doim",
+     "ru": "Всегда на дороге с односторонним движением"
     },
     {
-     "uz": "To‘xtash joyida",
+     "uz": "Turar joy dahasida",
+     "ru": "В жилой зоне"
+    },
+    {
+     "uz": "To‘xtab turish joyida",
      "ru": "На парковке"
     }
    ],
    "answer": 0,
    "explain": {
-    "uz": "Orqaga harakatlanish chorrahalarda, piyodalar o‘tish joylarida, temir yo‘l kesishmalari, ko‘prik va tunnellarda taqiqlanadi.",
-    "ru": "Задний ход запрещён на перекрёстках, переходах, ж/д переездах, мостах и в тоннелях."
+    "uz": "Orqaga harakatlanish chorrahalar, o‘tish joylari, temir yo‘l kesishmalari, ko‘prik va tunnellarda taqiqlanadi.",
+    "ru": "Задний ход запрещён на перекрёстках, переходах, переездах, мостах и в тоннелях."
+   }
+  },
+  {
+   "id": "man_13",
+   "topic": "maneuvers",
+   "q": {
+    "uz": "Temir yo‘l kesishmasidan oldin quvib o‘tish qanday masofada taqiqlanadi?",
+    "ru": "На каком расстоянии перед переездом запрещён обгон?"
+   },
+   "options": [
+    {
+     "uz": "Kesishmada va undan 100 m oldin",
+     "ru": "На переезде и за 100 м до него"
+    },
+    {
+     "uz": "Kesishmada va undan 50 m oldin",
+     "ru": "На переезде и за 50 м"
+    },
+    {
+     "uz": "Faqat kesishmaning o‘zida",
+     "ru": "Только на самом переезде"
+    },
+    {
+     "uz": "Kesishmada va undan 300 m oldin",
+     "ru": "На переезде и за 300 м"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "uz": "Quvib o‘tish temir yo‘l kesishmalarida va ularga 100 m qolganda taqiqlanadi.",
+    "ru": "Обгон запрещён на переездах и ближе 100 м перед ними."
    }
   },
   {
    "id": "spc_01",
    "topic": "special",
    "q": {
-    "uz": "Tartibga solinmagan piyodalar o‘tish joyiga yaqinlashyapsiz, unda piyoda bor. Nima qilasiz?",
-    "ru": "Вы подъезжаете к нерегулируемому переходу, на нём пешеход. Что делаете?"
+    "uz": "Temir yo‘l kesishmasida avtomobil o‘chib qoldi. Birinchi navbatda nima qilinadi?",
+    "ru": "Автомобиль заглох на переезде. Что делать в первую очередь?"
    },
    "options": [
     {
-     "uz": "Signal beraman",
-     "ru": "Сигналю"
+     "uz": "Odamlarni tushirib, poyezdni ogohlantirishni tashkil qilish",
+     "ru": "Высадить людей и организовать предупреждение поезда"
     },
     {
-     "uz": "Sekinlashaman yoki to‘xtab, yo‘l beraman",
-     "ru": "Снижаю скорость или останавливаюсь и уступаю"
+     "uz": "Dvigatelni qayta o‘t oldirishga urinish",
+     "ru": "Пытаться завести двигатель"
     },
     {
-     "uz": "Uni aylanib o‘taman",
-     "ru": "Объезжаю его"
+     "uz": "Avariya belgisini 15 m orqaga qo‘yish",
+     "ru": "Выставить знак аварийной остановки в 15 м"
+    },
+    {
+     "uz": "Evakuatorga qo‘ng‘iroq qilib, mashinada kutish",
+     "ru": "Вызвать эвакуатор и ждать в машине"
     }
    ],
-   "answer": 1,
+   "answer": 0,
    "explain": {
-    "uz": "Tartibga solinmagan o‘tish joyida piyodalarga yo‘l berish shart.",
-    "ru": "На нерегулируемом переходе нужно уступить пешеходам."
-   },
-   "sign": "i_crosswalk"
+    "uz": "Avval odamlar xavfsiz joyga chiqariladi, so‘ng poyezdni to‘xtatish va kesishmani bo‘shatish choralari ko‘riladi.",
+    "ru": "Сначала высадить людей, затем предупредить машиниста и освободить переезд."
+   }
   },
   {
    "id": "spc_02",
    "topic": "special",
    "q": {
-    "uz": "Temir yo‘l kesishmasida qizil chiroq miltillayapti, shlagbaum esa ochiq. Nima qilasiz?",
-    "ru": "На переезде мигает красный, а шлагбаум открыт. Что делать?"
+    "uz": "Maxsus avtomobil faqat ko‘k chiroqni yoqib (tovush signalisiz) ketmoqda. Unga yo‘l berish shartmi?",
+    "ru": "Спецавтомобиль едет только с синим маячком, без звукового сигнала. Обязаны ли вы уступить?"
    },
    "options": [
     {
-     "uz": "O‘taman, shlagbaum ochiq",
-     "ru": "Проезжаю, шлагбаум открыт"
+     "uz": "Yo‘q, imtiyoz faqat chiroq va tovush signali birga yoqilganda",
+     "ru": "Нет, преимущество только при маячке вместе со звуковым сигналом"
     },
     {
-     "uz": "To‘xtayman",
-     "ru": "Останавливаюсь"
+     "uz": "Ha, ko‘k chiroqning o‘zi yetarli",
+     "ru": "Да, достаточно маячка"
     },
     {
-     "uz": "Tez o‘taman",
-     "ru": "Быстро проезжаю"
+     "uz": "Ha, faqat chorrahada",
+     "ru": "Да, только на перекрёстке"
+    },
+    {
+     "uz": "Ha, faqat aholi punktida",
+     "ru": "Да, только в населённом пункте"
     }
    ],
-   "answer": 1,
+   "answer": 0,
    "explain": {
-    "uz": "Svetoforning taqiqlovchi ishorasi shlagbaum holatidan qat’i nazar harakatni taqiqlaydi.",
-    "ru": "Запрещающий сигнал светофора запрещает движение независимо от положения шлагбаума."
-   },
-   "sign": "w_rail_barrier"
+    "uz": "Imtiyoz olish uchun maxsus transport ko‘k chiroq bilan birga maxsus tovush signalini ham yoqishi kerak.",
+    "ru": "Для преимущества спецтранспорт должен включить и маячок, и специальный звуковой сигнал."
+   }
   },
   {
    "id": "spc_03",
    "topic": "special",
    "q": {
-    "uz": "Temir yo‘l kesishmasida mashina o‘chib qoldi. Birinchi navbatda nima qilasiz?",
-    "ru": "Машина заглохла на переезде. Что делать в первую очередь?"
+    "uz": "Tunnelda kunduzi qaysi chiroqlar yoqilgan bo‘lishi shart?",
+    "ru": "Какие фары должны гореть в тоннеле днём?"
    },
    "options": [
     {
-     "uz": "Yo‘lovchilarni darhol tushiraman va poyezdni ogohlantirishni tashkil qilaman",
-     "ru": "Немедленно высаживаю людей и организую предупреждение поезда"
+     "uz": "Yaqinni yorituvchi faralar",
+     "ru": "Ближний свет"
     },
     {
-     "uz": "Yordam kutib o‘tiraman",
-     "ru": "Сижу и жду помощи"
+     "uz": "Faqat gabarit chiroqlari",
+     "ru": "Только габаритные огни"
     },
     {
-     "uz": "Dvigatelni ta’mirlayman",
-     "ru": "Чиню двигатель"
+     "uz": "Tuman chiroqlari",
+     "ru": "Противотуманные фары"
+    },
+    {
+     "uz": "Kunduzi hech qaysi",
+     "ru": "Днём никакие"
     }
    ],
    "answer": 0,
    "explain": {
-    "uz": "Avval odamlarni xavfsiz joyga chiqarish, so‘ng poyezd mashinistini ogohlantirish va mashinani olib chiqish choralari ko‘riladi.",
-    "ru": "Сначала высадить людей, затем предупредить машиниста и принять меры к освобождению переезда."
-   }
-  },
-  {
-   "id": "spc_04",
-   "topic": "special",
-   "q": {
-    "uz": "Ko‘k chiroqli va maxsus tovush signali yoqilgan avtomobil yaqinlashyapti. Nima qilasiz?",
-    "ru": "Приближается машина с синим маячком и спецсигналом. Что делаете?"
-   },
-   "options": [
-    {
-     "uz": "Yo‘l beraman",
-     "ru": "Уступаю дорогу"
-    },
-    {
-     "uz": "Tezlikni oshiraman",
-     "ru": "Ускоряюсь"
-    },
-    {
-     "uz": "Uni quvib o‘taman",
-     "ru": "Обгоняю её"
-    }
-   ],
-   "answer": 0,
-   "explain": {
-    "uz": "Ko‘k (ko‘k-qizil) chiroq va tovush signalli maxsus transportga yo‘l berish shart, uni quvib o‘tish taqiqlanadi.",
-    "ru": "Спецтранспорту с маячком и звуковым сигналом нужно уступить; обгонять его запрещено."
+    "uz": "Tunnelda yaqinni yorituvchi faralar kunduzi ham yoqiladi.",
+    "ru": "В тоннеле ближний свет включают и днём."
    }
   },
   {
    "id": "spc_05",
    "topic": "special",
    "q": {
-    "uz": "Tunnelda harakatlanishda qaysi chiroqlar yoqilgan bo‘lishi kerak?",
-    "ru": "Какие фары должны быть включены в тоннеле?"
+    "uz": "Qarshi faralar ko‘zingizni qamashtirdi. To‘g‘ri harakat?",
+    "ru": "Вас ослепили встречные фары. Правильное действие?"
    },
    "options": [
     {
-     "uz": "Hech qaysi",
-     "ru": "Никакие"
+     "uz": "Avariya ishorasini yoqib, qatorni o‘zgartirmasdan sekinlashish yoki to‘xtash",
+     "ru": "Включить аварийку, не меняя полосы снизить скорость или остановиться"
     },
     {
-     "uz": "Yaqinni yorituvchi faralar",
-     "ru": "Ближний свет"
+     "uz": "Javoban uzoq chiroqni yoqish",
+     "ru": "Включить дальний в ответ"
     },
     {
-     "uz": "Faqat tuman chiroqlari",
-     "ru": "Только противотуманки"
-    }
-   ],
-   "answer": 1,
-   "explain": {
-    "uz": "Tunnelda kunduzi ham yaqinni yorituvchi faralar yoqiladi.",
-    "ru": "В тоннеле ближний свет включают и днём."
-   }
-  },
-  {
-   "id": "spc_06",
-   "topic": "special",
-   "q": {
-    "uz": "Kechasi qarshidan avtomobil kelyapti. Uzoqni yorituvchi faralar bilan nima qilasiz?",
-    "ru": "Ночью навстречу едет машина. Что делать с дальним светом?"
-   },
-   "options": [
-    {
-     "uz": "Yaqinga o‘tkazaman",
-     "ru": "Переключаю на ближний"
+     "uz": "O‘ngga, yo‘l yoqasiga keskin burilish",
+     "ru": "Резко уйти вправо на обочину"
     },
     {
-     "uz": "Yoniq qoldiraman",
-     "ru": "Оставляю"
-    },
-    {
-     "uz": "Hamma chiroqlarni o‘chiraman",
-     "ru": "Выключаю все фары"
+     "uz": "Tezlikni saqlab, ko‘zni yumib o‘tish",
+     "ru": "Сохранить скорость, проехать"
     }
    ],
    "answer": 0,
    "explain": {
-    "uz": "Qarshidagi haydovchining ko‘zini qamashtirmaslik uchun yaqin chiroqqa o‘tiladi.",
-    "ru": "Чтобы не ослепить встречного, переключаются на ближний."
-   }
-  },
-  {
-   "id": "spc_07",
-   "topic": "special",
-   "q": {
-    "uz": "Qarshi faralar ko‘zingizni qamashtirdi. Qanday harakat qilasiz?",
-    "ru": "Вас ослепили встречные фары. Что делать?"
-   },
-   "options": [
-    {
-     "uz": "Avariya ishorasini yoqib, qatorni o‘zgartirmasdan sekinlashaman yoki to‘xtayman",
-     "ru": "Включаю аварийку, не меняя полосы снижаю скорость или останавливаюсь"
-    },
-    {
-     "uz": "Qarshiga uzoq chiroq yoqaman",
-     "ru": "Включаю дальний в ответ"
-    },
-    {
-     "uz": "Chetga burilaman",
-     "ru": "Резко ухожу в сторону"
-    }
-   ],
-   "answer": 0,
-   "explain": {
-    "uz": "Ko‘z qamashganda avariya ishorasi yoqiladi, qator o‘zgartirilmaydi, tezlik kamaytiriladi yoki to‘xtaladi.",
+    "uz": "Ko‘z qamashganda avariya ishorasi yoqiladi, qator o‘zgartirilmaydi, sekinlashiladi yoki to‘xtaladi.",
     "ru": "При ослеплении: аварийка, без перестроения снизить скорость или остановиться."
-   }
-  },
-  {
-   "id": "spc_08",
-   "topic": "special",
-   "q": {
-    "uz": "Avtobus bekati belgisidan qancha masofada to‘xtash taqiqlanadi?",
-    "ru": "На каком расстоянии от знака остановки автобуса запрещена остановка?"
-   },
-   "options": [
-    {
-     "uz": "5 m",
-     "ru": "5 м"
-    },
-    {
-     "uz": "15 m",
-     "ru": "15 м"
-    },
-    {
-     "uz": "50 m",
-     "ru": "50 м"
-    }
-   ],
-   "answer": 1,
-   "explain": {
-    "uz": "Yo‘nalishli transport bekati belgisidan 15 m yaqinroqda to‘xtash taqiqlanadi (transportni olib ketish va tushirishdan tashqari).",
-    "ru": "Ближе 15 м от знака остановки маршрутного транспорта останавливаться запрещено."
    }
   },
   {
    "id": "trn_01",
    "topic": "transport",
    "q": {
-    "uz": "Avariya to‘xtash belgisi aholi punktida transport vositasidan qancha masofada qo‘yiladi?",
+    "uz": "Aholi punktida avariya to‘xtash belgisi transport vositasidan qancha masofada qo‘yiladi?",
     "ru": "На каком расстоянии от машины ставят знак аварийной остановки в населённом пункте?"
    },
    "options": [
-    {
-     "uz": "5 m",
-     "ru": "5 м"
-    },
     {
      "uz": "15 m",
      "ru": "15 м"
     },
     {
-     "uz": "50 m",
-     "ru": "50 м"
+     "uz": "10 m",
+     "ru": "10 м"
+    },
+    {
+     "uz": "30 m",
+     "ru": "30 м"
+    },
+    {
+     "uz": "5 m",
+     "ru": "5 м"
     }
    ],
-   "answer": 1,
+   "answer": 0,
    "explain": {
     "uz": "51-band: aholi punktida 15 m, undan tashqarida kamida 30 m.",
     "ru": "П. 51: в населённом пункте 15 м, вне его — не менее 30 м."
@@ -1336,19 +2360,23 @@
    },
    "options": [
     {
-     "uz": "Kamida 10 m",
-     "ru": "Не менее 10 м"
+     "uz": "Kamida 30 m",
+     "ru": "Не менее 30 м"
     },
     {
      "uz": "Kamida 15 m",
      "ru": "Не менее 15 м"
     },
     {
-     "uz": "Kamida 30 m",
-     "ru": "Не менее 30 м"
+     "uz": "Kamida 50 m",
+     "ru": "Не менее 50 м"
+    },
+    {
+     "uz": "Kamida 100 m",
+     "ru": "Не менее 100 м"
     }
    ],
-   "answer": 2,
+   "answer": 0,
    "explain": {
     "uz": "51-band: aholi punktidan tashqarida kamida 30 m.",
     "ru": "П. 51: вне населённого пункта — не менее 30 м."
@@ -1358,35 +2386,39 @@
    "id": "trn_03",
    "topic": "transport",
    "q": {
-    "uz": "Egiluvchan shatakda tortishda shatakning uzunligi qancha bo‘lishi kerak?",
-    "ru": "Какой должна быть длина гибкой сцепки при буксировке?"
+    "uz": "Egiluvchan shatak uzunligi qancha bo‘lishi kerak?",
+    "ru": "Какой должна быть длина гибкой сцепки?"
    },
    "options": [
-    {
-     "uz": "1–2 m",
-     "ru": "1–2 м"
-    },
     {
      "uz": "4–6 m",
      "ru": "4–6 м"
     },
     {
-     "uz": "8–10 m",
-     "ru": "8–10 м"
+     "uz": "2–4 m",
+     "ru": "2–4 м"
+    },
+    {
+     "uz": "6–8 m",
+     "ru": "6–8 м"
+    },
+    {
+     "uz": "1–3 m",
+     "ru": "1–3 м"
     }
    ],
-   "answer": 1,
+   "answer": 0,
    "explain": {
-    "uz": "Egiluvchan shatak uzunligi 4–6 m, u ko‘zga tashlanadigan bayroqchalar bilan belgilanadi.",
-    "ru": "Длина гибкой сцепки 4–6 м, её обозначают флажками."
+    "uz": "Egiluvchan shatak uzunligi 4–6 m; u bayroqchalar bilan belgilanadi.",
+    "ru": "Длина гибкой сцепки 4–6 м; её обозначают флажками."
    }
   },
   {
    "id": "trn_04",
    "topic": "transport",
    "q": {
-    "uz": "Shatakka olingan transport vositasida qaysi chiroqlar yoqiladi?",
-    "ru": "Что должно быть включено на буксируемом транспорте?"
+    "uz": "Shatakka olingan avtomobilda nima yoqilgan bo‘lishi kerak?",
+    "ru": "Что должно быть включено на буксируемом автомобиле?"
    },
    "options": [
     {
@@ -1394,342 +2426,363 @@
      "ru": "Аварийная сигнализация"
     },
     {
-     "uz": "Uzoq chiroq",
-     "ru": "Дальний свет"
+     "uz": "Yaqinni yorituvchi faralar",
+     "ru": "Ближний свет фар"
     },
     {
-     "uz": "Hech narsa",
-     "ru": "Ничего"
+     "uz": "Tuman chiroqlari",
+     "ru": "Противотуманные фары"
+    },
+    {
+     "uz": "Faqat chap burilish ko‘rsatkichi",
+     "ru": "Только левый указатель поворота"
     }
    ],
    "answer": 0,
    "explain": {
-    "uz": "Shatakdagi transportda avariya ishorasi yoqiladi (u ishlamasa, orqasiga avariya to‘xtash belgisi o‘rnatiladi).",
-    "ru": "На буксируемом ТС включают аварийную сигнализацию (если не работает — сзади крепят знак аварийной остановки)."
+    "uz": "Shatakdagi transportda avariya ishorasi yoqiladi; ishlamasa, orqasiga avariya to‘xtash belgisi o‘rnatiladi. Tortuvchi transportda yaqin chiroq yoqiladi.",
+    "ru": "На буксируемом — аварийка (если не работает — знак аварийной остановки сзади). На буксирующем — ближний свет."
    }
   },
   {
    "id": "trn_05",
    "topic": "transport",
    "q": {
-    "uz": "Yengil avtomobil tomidagi yuk uzunligi bo‘yicha gabaritdan qancha chiqishi mumkin?",
-    "ru": "На сколько груз на крыше легкового авто может выступать за габариты?"
+    "uz": "Yengil avtomobilda yuk balandligi va gabaritdan chiqishi qancha bo‘lishi mumkin?",
+    "ru": "Какой может быть высота груза и выступ за габариты у легкового автомобиля?"
    },
    "options": [
     {
-     "uz": "0,5 m gacha",
-     "ru": "До 0,5 м"
+     "uz": "Balandligi 1 m gacha, gabaritdan 0,5 m gacha",
+     "ru": "Высота до 1 м, выступ до 0,5 м"
     },
     {
-     "uz": "2 m gacha",
-     "ru": "До 2 м"
+     "uz": "Balandligi 1,5 m gacha, gabaritdan 1 m gacha",
+     "ru": "Высота до 1,5 м, выступ до 1 м"
     },
     {
-     "uz": "Cheklanmaydi",
-     "ru": "Не ограничено"
+     "uz": "Balandligi 0,5 m gacha, gabaritdan chiqmasligi kerak",
+     "ru": "Высота до 0,5 м, без выступа"
+    },
+    {
+     "uz": "Cheklanmaydi, faqat mahkamlansa",
+     "ru": "Не ограничено, лишь бы закреплён"
     }
    ],
    "answer": 0,
    "explain": {
-    "uz": "Yengil avtomobilda yuk balandligi 1 m dan, gabaritdan chiqishi 0,5 m dan oshmasligi kerak.",
+    "uz": "Yengil avtomobillarda yuk balandligi 1 m dan, gabaritdan chiqishi 0,5 m dan oshmasligi kerak.",
     "ru": "Для легковых: высота груза не более 1 м, выступ за габариты не более 0,5 м."
-   }
-  },
-  {
-   "id": "trn_06",
-   "topic": "transport",
-   "q": {
-    "uz": "Yuk transport vositasining ko‘rinishini cheklasa nima qilish kerak?",
-    "ru": "Что делать, если груз ограничивает обзор водителю?"
-   },
-   "options": [
-    {
-     "uz": "Yukni to‘g‘ri joylashtirish: u ko‘rinishni cheklamasligi kerak",
-     "ru": "Разместить груз правильно: он не должен ограничивать обзор"
-    },
-    {
-     "uz": "Sekinroq yurish",
-     "ru": "Ехать медленнее"
-    },
-    {
-     "uz": "Faqat kunduzi yurish",
-     "ru": "Ездить только днём"
-    }
-   ],
-   "answer": 0,
-   "explain": {
-    "uz": "Yuk haydovchining ko‘rinishini cheklamasligi, boshqaruvga xalaqit bermasligi kerak.",
-    "ru": "Груз не должен ограничивать обзор и мешать управлению."
    }
   },
   {
    "id": "saf_01",
    "topic": "safety",
    "q": {
-    "uz": "Arterial qon ketishini qanday bilish mumkin?",
-    "ru": "Как распознать артериальное кровотечение?"
+    "uz": "Arterial qon ketishini qaysi belgi bo‘yicha aniqlaysiz?",
+    "ru": "По какому признаку определить артериальное кровотечение?"
    },
    "options": [
     {
-     "uz": "Qon och qizil, fontan kabi otilib chiqadi",
-     "ru": "Кровь ярко-алая, бьёт струёй (фонтаном)"
+     "uz": "Qon och qizil, pulsga mos otilib chiqadi",
+     "ru": "Кровь ярко-алая, бьёт пульсирующей струёй"
     },
     {
-     "uz": "Qon to‘q, sekin oqadi",
-     "ru": "Кровь тёмная, течёт медленно"
+     "uz": "Qon to‘q qizil, bir tekis oqadi",
+     "ru": "Кровь тёмно-красная, течёт равномерно"
     },
     {
-     "uz": "Qon tomchilab chiqadi",
-     "ru": "Кровь сочится каплями"
+     "uz": "Qon butun yara yuzasidan sizib chiqadi",
+     "ru": "Кровь сочится со всей поверхности раны"
+    },
+    {
+     "uz": "Qon tez ivib, to‘xtaydi",
+     "ru": "Кровь быстро сворачивается"
     }
    ],
    "answer": 0,
    "explain": {
-    "uz": "Arterial qon och qizil rangda bo‘lib, pulsga mos otilib chiqadi.",
-    "ru": "Артериальная кровь ярко-алая и бьёт пульсирующей струёй."
+    "uz": "Arterial qon och qizil va otilib chiqadi; venoz — to‘q va bir tekis oqadi.",
+    "ru": "Артериальная кровь ярко-алая, бьёт струёй; венозная — тёмная, течёт равномерно."
    }
   },
   {
    "id": "saf_02",
    "topic": "safety",
    "q": {
-    "uz": "Arterial qon ketishda jgut qayerga qo‘yiladi?",
-    "ru": "Куда накладывают жгут при артериальном кровотечении?"
+    "uz": "Arterial qon ketishda jgut qanday qo‘yiladi?",
+    "ru": "Как накладывают жгут при артериальном кровотечении?"
    },
    "options": [
     {
-     "uz": "Yaradan yuqoriroqqa, qo‘yilgan vaqti yozib qo‘yiladi",
-     "ru": "Выше раны, с запиской о времени наложения"
+     "uz": "Yaradan yuqoriroqqa, kiyim ustidan, vaqtini yozib",
+     "ru": "Выше раны, поверх одежды, с запиской о времени"
     },
     {
-     "uz": "Yaradan pastroqqa",
-     "ru": "Ниже раны"
+     "uz": "Yaradan pastroqqa, teri ustiga",
+     "ru": "Ниже раны, на кожу"
     },
     {
-     "uz": "Yaraning o‘ziga",
+     "uz": "To‘g‘ridan-to‘g‘ri yara ustiga",
      "ru": "Прямо на рану"
+    },
+    {
+     "uz": "Yaradan yuqoriga, vaqtini yozmasdan",
+     "ru": "Выше раны, без записки о времени"
     }
    ],
    "answer": 0,
    "explain": {
-    "uz": "Jgut yaradan yuqoriroqqa, kiyim ustidan qo‘yiladi va vaqti yozib qo‘yiladi.",
-    "ru": "Жгут накладывают выше раны поверх одежды и записывают время."
+    "uz": "Jgut yaradan yuqoriroqqa, kiyim yoki mato ustidan qo‘yiladi, qo‘yilgan vaqti yozib qo‘yiladi.",
+    "ru": "Жгут накладывают выше раны поверх ткани и записывают время наложения."
    }
   },
   {
    "id": "saf_03",
    "topic": "safety",
    "q": {
-    "uz": "Hushsiz, lekin nafas olayotgan jabrlanuvchini qanday holatga yotqiziladi?",
+    "uz": "Hushsiz, lekin nafas olayotgan jabrlanuvchini qanday yotqizasiz?",
     "ru": "Как уложить пострадавшего без сознания, но с дыханием?"
    },
    "options": [
     {
+     "uz": "Barqaror yon holatda",
+     "ru": "В устойчивое боковое положение"
+    },
+    {
      "uz": "Chalqancha, boshini ko‘tarib",
-     "ru": "На спину с приподнятой головой"
+     "ru": "На спину, приподняв голову"
     },
     {
-     "uz": "Yonboshiga (barqaror yon holat)",
-     "ru": "На бок (устойчивое боковое положение)"
+     "uz": "Chalqancha, oyoqlarini ko‘tarib",
+     "ru": "На спину, приподняв ноги"
     },
     {
-     "uz": "Qorniga",
-     "ru": "На живот"
+     "uz": "Qorni bilan, boshini yonga burib",
+     "ru": "На живот, повернув голову набок"
     }
    ],
-   "answer": 1,
+   "answer": 0,
    "explain": {
     "uz": "Yon holatda til tiqilmaydi va qusuq nafas yo‘liga tushmaydi.",
-    "ru": "В боковом положении язык не западает и рвотные массы не попадают в дыхательные пути."
+    "ru": "В боковом положении не западает язык и рвотные массы не попадают в дыхательные пути."
    }
   },
   {
    "id": "saf_04",
    "topic": "safety",
    "q": {
-    "uz": "Suyak sinishida birinchi yordam nimadan iborat?",
-    "ru": "В чём первая помощь при переломе?"
+    "uz": "Oyoq suyagi singanda birinchi yordam qanday?",
+    "ru": "Первая помощь при переломе ноги?"
    },
    "options": [
     {
-     "uz": "Suyakni o‘rniga solish",
-     "ru": "Вправить кость"
+     "uz": "Siniq joyni shina bilan harakatsizlantirish, ikki qo‘shni bo‘g‘imni ushlab",
+     "ru": "Обездвижить шиной с фиксацией двух соседних суставов"
     },
     {
-     "uz": "Shikastlangan joyni harakatsizlantirish (shina qo‘yish)",
-     "ru": "Обездвижить повреждённое место (наложить шину)"
+     "uz": "Suyakni o‘rniga solib, keyin bog‘lash",
+     "ru": "Вправить кость, затем забинтовать"
     },
     {
-     "uz": "Massaj qilish",
-     "ru": "Сделать массаж"
+     "uz": "Jabrlanuvchini yurgizib ko‘rish",
+     "ru": "Попробовать поставить на ногу"
+    },
+    {
+     "uz": "Issiq kompress qo‘yish",
+     "ru": "Приложить тёплый компресс"
     }
    ],
-   "answer": 1,
+   "answer": 0,
    "explain": {
-    "uz": "Siniq joyni o‘rniga solishga urinmang, uni harakatsiz qilib qo‘ying.",
-    "ru": "Не пытайтесь вправить перелом, обездвижьте конечность."
+    "uz": "Siniqni o‘rniga solishga urinilmaydi; shina siniqdan yuqori va pastki bo‘g‘imlarni ushlashi kerak.",
+    "ru": "Перелом не вправляют; шина фиксирует суставы выше и ниже перелома."
    }
   },
   {
    "id": "saf_05",
    "topic": "safety",
    "q": {
-    "uz": "Kuyishda birinchi yordam qanday?",
+    "uz": "Kuyishda birinchi yordam?",
     "ru": "Первая помощь при ожоге?"
    },
    "options": [
     {
-     "uz": "Moy surtish",
-     "ru": "Смазать маслом"
+     "uz": "Kuygan joyni 10–20 daqiqa salqin suvda sovutish",
+     "ru": "Охладить прохладной водой 10–20 минут"
     },
     {
-     "uz": "Kuygan joyni sovuq suv bilan sovutish",
-     "ru": "Охладить ожог прохладной водой"
+     "uz": "Moy yoki krem surtish",
+     "ru": "Смазать маслом или кремом"
     },
     {
-     "uz": "Pufakchalarni yorish",
-     "ru": "Вскрыть пузыри"
+     "uz": "Pufakchalarni yorib, bog‘lash",
+     "ru": "Вскрыть пузыри и забинтовать"
+    },
+    {
+     "uz": "Muz bevosita teriga qo‘yish",
+     "ru": "Приложить лёд прямо к коже"
     }
    ],
-   "answer": 1,
+   "answer": 0,
    "explain": {
-    "uz": "Kuygan joy 10–20 daqiqa salqin suvda sovutiladi, pufakchalar yorilmaydi.",
-    "ru": "Ожог охлаждают прохладной водой 10–20 минут, пузыри не вскрывают."
+    "uz": "Kuyish salqin suvda sovutiladi; moy surtilmaydi, pufakchalar yorilmaydi, muz bevosita qo‘yilmaydi.",
+    "ru": "Ожог охлаждают прохладной водой; не мажут маслом, не вскрывают пузыри, лёд напрямую не прикладывают."
    }
   },
   {
    "id": "saf_06",
    "topic": "safety",
    "q": {
-    "uz": "Tezlik oshganda to‘xtash yo‘li qanday o‘zgaradi?",
-    "ru": "Как меняется тормозной путь с ростом скорости?"
+    "uz": "Tezlik 2 baravar oshsa, tormozlanish yo‘li taxminan qanday o‘zgaradi?",
+    "ru": "Как изменится тормозной путь при увеличении скорости в 2 раза?"
    },
    "options": [
     {
-     "uz": "Kamayadi",
-     "ru": "Уменьшается"
+     "uz": "4 baravar uzayadi",
+     "ru": "Увеличится примерно в 4 раза"
     },
     {
-     "uz": "O‘zgarmaydi",
-     "ru": "Не меняется"
+     "uz": "2 baravar uzayadi",
+     "ru": "Увеличится в 2 раза"
     },
     {
-     "uz": "Tez ortadi (taxminan tezlik kvadratiga mos)",
-     "ru": "Резко растёт (примерно пропорционально квадрату скорости)"
+     "uz": "3 baravar uzayadi",
+     "ru": "Увеличится в 3 раза"
+    },
+    {
+     "uz": "O‘zgarmaydi, ABS bo‘lsa",
+     "ru": "Не изменится при наличии ABS"
     }
    ],
-   "answer": 2,
+   "answer": 0,
    "explain": {
-    "uz": "Tezlik 2 baravar oshsa, tormozlanish yo‘li taxminan 4 baravar uzayadi.",
-    "ru": "При удвоении скорости тормозной путь растёт примерно в 4 раза."
+    "uz": "Tormozlanish yo‘li tezlik kvadratiga proporsional.",
+    "ru": "Тормозной путь пропорционален квадрату скорости."
    }
   },
   {
    "id": "saf_07",
    "topic": "safety",
    "q": {
-    "uz": "Ho‘l yoki muzlagan yo‘lda nima qilish kerak?",
-    "ru": "Как вести себя на мокрой или обледенелой дороге?"
+    "uz": "Orqa g‘ildiraklar sirpanib ketdi (zanos). Rulni qanday burasiz?",
+    "ru": "Занесло задние колёса. Как действовать рулём?"
    },
    "options": [
     {
-     "uz": "Masofani va tezlikni oshirish",
-     "ru": "Увеличить дистанцию и скорость"
+     "uz": "Zanos tomoniga",
+     "ru": "В сторону заноса"
     },
     {
-     "uz": "Tezlikni kamaytirib, masofani oshirish, keskin manyovrlardan qochish",
-     "ru": "Снизить скорость, увеличить дистанцию, избегать резких манёвров"
+     "uz": "Zanosga qarama-qarshi tomonga",
+     "ru": "В сторону, противоположную заносу"
     },
     {
-     "uz": "Tez-tez keskin tormozlash",
-     "ru": "Часто резко тормозить"
+     "uz": "Rulni qimirlatmay, keskin tormoz bosish",
+     "ru": "Руль держать прямо и резко тормозить"
+    },
+    {
+     "uz": "Rulni ikki tomonga tez-tez burash",
+     "ru": "Часто поворачивать руль в обе стороны"
     }
    ],
-   "answer": 1,
+   "answer": 0,
    "explain": {
-    "uz": "Sirpanchiq yo‘lda g‘ildirak tishlashuvi kamayadi, shuning uchun tezlik pasaytiriladi va masofa oshiriladi.",
-    "ru": "На скользкой дороге сцепление хуже: снижают скорость и увеличивают дистанцию."
+    "uz": "Zanosda rul orqa qism sirpanayotgan tomonga buriladi, keskin tormozlanmaydi.",
+    "ru": "При заносе руль поворачивают в сторону заноса, без резкого торможения."
    }
   },
   {
    "id": "saf_08",
    "topic": "safety",
    "q": {
-    "uz": "Orqa g‘ildirak yon tomonga sirpana boshladi (zanos). Rulni qaysi tomonga burasiz?",
-    "ru": "Задние колёса занесло. Куда поворачивать руль?"
+    "uz": "Ho‘l yo‘lda «akvaplaning» xavfi qachon ortadi?",
+    "ru": "Когда растёт риск аквапланирования на мокрой дороге?"
    },
    "options": [
     {
-     "uz": "Sirpanish tomoniga",
-     "ru": "В сторону заноса"
+     "uz": "Tezlik oshganda va shina protektori yeyilganda",
+     "ru": "При росте скорости и изношенном протекторе"
     },
     {
-     "uz": "Sirpanishga qarama-qarshi",
-     "ru": "Против заноса"
+     "uz": "Tezlik kamayganda",
+     "ru": "При снижении скорости"
     },
     {
-     "uz": "Rulni qimirlatmayman, keskin tormoz beraman",
-     "ru": "Руль не трогаю, резко торможу"
+     "uz": "Shina bosimi me’yorida bo‘lganda",
+     "ru": "При нормальном давлении в шинах"
+    },
+    {
+     "uz": "Faqat qishda",
+     "ru": "Только зимой"
     }
    ],
    "answer": 0,
    "explain": {
-    "uz": "Zanosda rul orqa qism sirpanayotgan tomonga buriladi, keskin tormozlanmaydi.",
-    "ru": "При заносе руль поворачивают в сторону заноса, не тормозя резко."
+    "uz": "Yuqori tezlik va yeyilgan protektor g‘ildirakning suv ustida «suzishiga» olib keladi.",
+    "ru": "Высокая скорость и изношенный протектор приводят к «всплытию» колеса на воде."
    }
   },
   {
    "id": "saf_09",
    "topic": "safety",
    "q": {
-    "uz": "Xavfsizlik kamarini kim taqishi shart?",
-    "ru": "Кто должен быть пристёгнут ремнём безопасности?"
+    "uz": "Orqa o‘rindiqdagi kattalar yo‘lovchisi kamar taqishi shartmi?",
+    "ru": "Обязан ли взрослый пассажир на заднем сиденье пристёгиваться?"
    },
    "options": [
     {
-     "uz": "Faqat haydovchi",
-     "ru": "Только водитель"
+     "uz": "Ha, kamar bilan jihozlangan bo‘lsa, barcha yo‘lovchilar",
+     "ru": "Да, если сиденье оборудовано ремнём"
     },
     {
-     "uz": "Haydovchi va yo‘lovchilar",
-     "ru": "Водитель и пассажиры"
+     "uz": "Yo‘q, faqat oldingi o‘rindiqda",
+     "ru": "Нет, только на переднем сиденье"
     },
     {
-     "uz": "Faqat oldingi yo‘lovchi",
-     "ru": "Только передний пассажир"
+     "uz": "Faqat aholi punktidan tashqarida",
+     "ru": "Только вне населённых пунктов"
+    },
+    {
+     "uz": "Faqat 100 km/soatdan tez yurilganda",
+     "ru": "Только при скорости свыше 100 км/ч"
     }
    ],
-   "answer": 1,
+   "answer": 0,
    "explain": {
     "uz": "Kamar bilan jihozlangan transportda haydovchi ham, yo‘lovchilar ham kamar taqadi.",
-    "ru": "В ТС с ремнями пристёгнуты и водитель, и пассажиры."
+    "ru": "В ТС, оборудованных ремнями, пристёгиваются водитель и пассажиры."
    }
   },
   {
    "id": "sgn_01",
    "topic": "signs",
    "q": {
-    "uz": "Shu belgidan keyin aholi punktida qanday tezlik cheklovi amal qila boshlaydi?",
+    "uz": "Shu belgidan keyin qanday tezlik cheklovi amal qila boshlaydi?",
     "ru": "Какое ограничение скорости начинает действовать после этого знака?"
    },
    "options": [
-    {
-     "uz": "50 km/soat",
-     "ru": "50 км/ч"
-    },
     {
      "uz": "70 km/soat",
      "ru": "70 км/ч"
     },
     {
-     "uz": "90 km/soat",
-     "ru": "90 км/ч"
+     "uz": "60 km/soat",
+     "ru": "60 км/ч"
+    },
+    {
+     "uz": "50 km/soat",
+     "ru": "50 км/ч"
+    },
+    {
+     "uz": "Cheklov o‘zgarmaydi",
+     "ru": "Ограничение не меняется"
     }
    ],
-   "answer": 1,
+   "answer": 0,
    "explain": {
-    "uz": "Aholi punkti boshlanishi belgisi bilan 70 km/soat cheklovi amal qila boshlaydi.",
-    "ru": "С этого знака действует ограничение 70 км/ч."
+    "uz": "Aholi punkti boshlanishi belgisi bilan aholi punktidagi talablar, jumladan 70 km/soat, amal qiladi.",
+    "ru": "С этого знака действуют требования для населённого пункта, в т.ч. 70 км/ч."
    },
    "sign": "i_town_start"
   },
@@ -1737,53 +2790,65 @@
    "id": "sgn_02",
    "topic": "signs",
    "q": {
-    "uz": "Shu belgi qayergacha amal qiladi?",
-    "ru": "До какого места действует этот знак?"
+    "uz": "Shu belgi bilan yo‘lovchini tushirish uchun qisqa to‘xtash mumkinmi?",
+    "ru": "Можно ли при этом знаке кратковременно остановиться для высадки пассажира?"
    },
    "options": [
     {
-     "uz": "Eng yaqin chorrahagacha (yoki bekor qiluvchi belgigacha)",
-     "ru": "До ближайшего перекрёстка (или знака отмены)"
+     "uz": "Yo‘q, to‘xtash ham taqiqlanadi",
+     "ru": "Нет, запрещена и остановка"
     },
     {
-     "uz": "100 m gacha",
-     "ru": "100 м"
+     "uz": "Ha, 5 daqiqagacha",
+     "ru": "Да, до 5 минут"
     },
     {
-     "uz": "Shahar oxirigacha",
-     "ru": "До конца города"
+     "uz": "Ha, avariya chiroqlarini yoqib",
+     "ru": "Да, с включённой аварийкой"
+    },
+    {
+     "uz": "Ha, dvigatel o‘chirilmasa",
+     "ru": "Да, если не глушить двигатель"
     }
    ],
    "answer": 0,
-   "explain": {
-    "uz": "Taqiqlovchi belgilar ularning ortidagi eng yaqin chorrahagacha amal qiladi.",
-    "ru": "Запрещающие знаки действуют до ближайшего перекрёстка за ними."
-   },
-   "sign": "x_speed_40"
-  },
-  {
-   "id": "sgn_03",
-   "topic": "signs",
-   "q": {
-    "uz": "Bu belgi bilan qisqa vaqtga yo‘lovchini tushirish uchun to‘xtash mumkinmi?",
-    "ru": "Можно ли при этом знаке остановиться, чтобы высадить пассажира?"
-   },
-   "options": [
-    {
-     "uz": "Ha",
-     "ru": "Да"
-    },
-    {
-     "uz": "Yo‘q, to‘xtash ham taqiqlanadi",
-     "ru": "Нет, остановка тоже запрещена"
-    }
-   ],
-   "answer": 1,
    "explain": {
     "uz": "«To‘xtash taqiqlangan» belgisi to‘xtashni ham, to‘xtab turishni ham taqiqlaydi.",
     "ru": "Знак «Остановка запрещена» запрещает и остановку, и стоянку."
    },
    "sign": "x_no_stopping"
+  },
+  {
+   "id": "sgn_03",
+   "topic": "signs",
+   "q": {
+    "uz": "Shu belgi bilan yo‘lovchini tushirish uchun qisqa to‘xtash mumkinmi?",
+    "ru": "Можно ли при этом знаке кратковременно остановиться для высадки пассажира?"
+   },
+   "options": [
+    {
+     "uz": "Ha, to‘xtash mumkin, to‘xtab turish taqiqlanadi",
+     "ru": "Да, остановка разрешена, запрещена стоянка"
+    },
+    {
+     "uz": "Yo‘q, to‘xtash ham taqiqlanadi",
+     "ru": "Нет, запрещена и остановка"
+    },
+    {
+     "uz": "Faqat taksilar uchun",
+     "ru": "Только такси"
+    },
+    {
+     "uz": "Faqat juft kunlari",
+     "ru": "Только по чётным числам"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "uz": "«To‘xtab turish taqiqlangan» belgisi qisqa to‘xtashga ruxsat beradi.",
+    "ru": "Знак «Стоянка запрещена» разрешает кратковременную остановку."
+   },
+   "sign": "x_no_parking"
   },
   {
    "id": "sgn_04",
@@ -1794,24 +2859,92 @@
    },
    "options": [
     {
+     "uz": "Sekin harakatlanuvchi transport, moped, kajavasiz ikki g‘ildirakli mototsikl va ot aravani",
+     "ru": "Тихоходные ТС, мопеды, двухколёсные мотоциклы без коляски и гужевые повозки"
+    },
+    {
      "uz": "Hech kimni",
      "ru": "Никого"
     },
     {
-     "uz": "Sekin harakatlanuvchi transport, mopedlar, ikki g‘ildirakli mototsikllar va ot aravalarini",
-     "ru": "Тихоходные ТС, мопеды, двухколёсные мотоциклы без коляски и гужевые повозки"
-    },
-    {
      "uz": "Faqat yuk mashinalarini",
      "ru": "Только грузовики"
+    },
+    {
+     "uz": "Faqat avtobuslarni",
+     "ru": "Только автобусы"
     }
    ],
-   "answer": 1,
+   "answer": 0,
    "explain": {
     "uz": "«Quvib o‘tish taqiqlangan» belgisi sekin yurar transport, ot arava, moped va kajavasiz mototsikllarni quvib o‘tishga ruxsat beradi.",
     "ru": "Знак разрешает обгон тихоходных ТС, гужевых повозок, мопедов и двухколёсных мотоциклов без коляски."
    },
    "sign": "x_no_overtaking"
+  },
+  {
+   "id": "sgn_05",
+   "topic": "signs",
+   "q": {
+    "uz": "Bu belgi qayergacha amal qiladi?",
+    "ru": "До какого места действует этот знак?"
+   },
+   "options": [
+    {
+     "uz": "Belgi ortidagi eng yaqin chorrahagacha",
+     "ru": "До ближайшего перекрёстка за знаком"
+    },
+    {
+     "uz": "Keyingi aholi punktigacha",
+     "ru": "До следующего населённого пункта"
+    },
+    {
+     "uz": "100 m gacha",
+     "ru": "100 м"
+    },
+    {
+     "uz": "Yo‘lning oxirigacha",
+     "ru": "До конца дороги"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "uz": "Taqiqlovchi belgilar eng yaqin chorrahagacha amal qiladi (agar boshqacha ko‘rsatilmagan bo‘lsa).",
+    "ru": "Запрещающие знаки действуют до ближайшего перекрёстка, если не указано иное."
+   },
+   "sign": "x_speed_40"
+  },
+  {
+   "id": "sgn_06",
+   "topic": "signs",
+   "q": {
+    "uz": "Bu belgi bilan qanday tezlikda harakatlanish mumkin?",
+    "ru": "С какой скоростью можно двигаться при этом знаке?"
+   },
+   "options": [
+    {
+     "uz": "Kamida 50 km/soat (aholi punktida 70 dan oshmay)",
+     "ru": "Не менее 50 км/ч (в населённом пункте не более 70)"
+    },
+    {
+     "uz": "Ko‘pi bilan 50 km/soat",
+     "ru": "Не более 50 км/ч"
+    },
+    {
+     "uz": "Aynan 50 km/soat",
+     "ru": "Ровно 50 км/ч"
+    },
+    {
+     "uz": "50 km/soat faqat yuk mashinalari uchun",
+     "ru": "50 км/ч только для грузовиков"
+    }
+   ],
+   "answer": 0,
+   "explain": {
+    "uz": "Ko‘k doiradagi raqam eng kam tezlikni bildiradi.",
+    "ru": "Число в синем круге — минимальная скорость."
+   },
+   "sign": "m_min_speed"
   }
  ]
 }

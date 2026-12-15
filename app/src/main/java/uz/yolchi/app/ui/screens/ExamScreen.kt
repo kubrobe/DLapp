@@ -190,8 +190,13 @@ private fun ExamResult(
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Spacer(Modifier.height(24.dp))
-            Mascot(if (passed) Mood.Cheer else Mood.Sad, Modifier.size(120.dp))
-            Spacer(Modifier.height(20.dp))
+            Box(contentAlignment = Alignment.Center) {
+                if (passed) uz.yolchi.app.ui.components.Sparks(Modifier.size(220.dp))
+                Mascot(if (passed) Mood.Cheer else Mood.Sad, Modifier.size(120.dp))
+            }
+            Spacer(Modifier.height(12.dp))
+            uz.yolchi.app.ui.components.DrawnMark(passed, size = 40.dp)
+            Spacer(Modifier.height(14.dp))
             Text(if (passed) S.passed.t() else S.failed.t(), style = Type.h1, textAlign = TextAlign.Center)
             Text(if (passed) S.passedSub.t() else S.failedSub.t(), style = Type.body.copy(color = Palette.Muted), textAlign = TextAlign.Center)
             Spacer(Modifier.height(24.dp))
@@ -217,7 +222,10 @@ private fun ExamResult(
                                 }
                                 Text("✓ " + q.options[q.answer].t(), style = Type.small.copy(color = Palette.Sage))
                             }
-                            if (q.signId != null) {
+                            if (q.scene != null) {
+                                Spacer(Modifier.width(8.dp))
+                                uz.yolchi.app.ui.components.SceneArt(q.scene, Modifier.size(72.dp).clip(RoundedCornerShape(10.dp)))
+                            } else if (q.signId != null) {
                                 Spacer(Modifier.width(8.dp))
                                 uz.yolchi.app.ui.components.SignArt(q.signId, Modifier.size(44.dp))
                             }

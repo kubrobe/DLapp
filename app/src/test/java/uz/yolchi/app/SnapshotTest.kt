@@ -96,6 +96,64 @@ class SnapshotTest {
         }
     }
 
+    private val bankScenes: List<Pair<String, uz.yolchi.app.data.Scene>> by lazy {
+        val text = java.io.File("src/main/assets/questions.json").readText()
+        val file = kotlinx.serialization.json.Json { ignoreUnknownKeys = true }
+            .decodeFromString(uz.yolchi.app.data.QuestionFile.serializer(), text)
+        file.questions.mapNotNull { q -> q.scene?.let { q.id to it } }
+    }
+
+    private fun sceneGrid(from: Int) = paparazzi.snapshot {
+        Frame {
+            Column(Modifier.padding(8.dp)) {
+                bankScenes.drop(from).take(9).chunked(3).forEach { row ->
+                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.padding(bottom = 4.dp)) {
+                        row.forEach { (id, sc) ->
+                            Column(Modifier.weight(1f)) {
+                                uz.yolchi.app.ui.components.SceneArt(sc, Modifier.fillMaxWidth().aspectRatio(1f))
+                                Text(id, style = Type.tiny)
+                            }
+                        }
+                        repeat(3 - row.size) { Spacer(Modifier.weight(1f)) }
+                    }
+                }
+            }
+        }
+    }
+
+    @Test fun scenes1() = sceneGrid(0)
+    @Test fun scenes2() = sceneGrid(9)
+    @Test fun scenes3() = sceneGrid(18)
+
+    @Test
+    fun sceneQuestion() = paparazzi.snapshot {
+        val (_, sc) = bankScenes[11]
+        Frame {
+            Box(Modifier.padding(20.dp)) {
+                QuestionView(
+                    sample.copy(signId = null, scene = sc, text = L10n("Transport vositalari qaysi tartibda o‘tadi?", "")),
+                    listOf(OptionState.Idle, OptionState.Idle, OptionState.Idle), true,
+                ) {}
+            }
+        }
+    }
+
+    @Test
+    fun signPick() = paparazzi.snapshot {
+        Frame {
+            Box(Modifier.padding(20.dp)) {
+                QuestionView(
+                    sample.copy(
+                        signId = null, text = L10n("Qaysi belgi: «To‘xtab turish taqiqlangan»?", ""),
+                        options = List(4) { L10n("", "") },
+                        optionSigns = listOf("x_no_stopping", "x_no_parking", "x_no_entry", "x_no_vehicles"), answer = 1,
+                    ),
+                    listOf(OptionState.Dim, OptionState.Correct, OptionState.Wrong, OptionState.Dim), false,
+                ) {}
+            }
+        }
+    }
+
     @Test
     fun result() = paparazzi.snapshot {
         Frame { SessionResult("Dars tugadi", 0.83f, 70, perfect = false, empty = false) {} }

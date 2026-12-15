@@ -31,6 +31,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.unit.dp
@@ -55,7 +56,15 @@ private val tabs = listOf(
 fun MainScreen(vm: AppViewModel, openQuiz: (Mode, String?) -> Unit, openExam: () -> Unit) {
     var tab by rememberSaveable { mutableIntStateOf(0) }
     Box(Modifier.fillMaxSize()) {
-        AnimatedContent(tab, transitionSpec = { fadeIn(tween(220)) togetherWith fadeOut(tween(120)) }, label = "tab") { t ->
+        AnimatedContent(
+            tab,
+            transitionSpec = {
+                val dir = if (targetState > initialState) 1 else -1
+                (fadeIn(tween(240)) + androidx.compose.animation.slideInHorizontally(tween(300)) { it / 10 * dir }) togetherWith
+                    (fadeOut(tween(140)) + androidx.compose.animation.slideOutHorizontally(tween(200)) { -it / 14 * dir })
+            },
+            label = "tab",
+        ) { t ->
             when (t) {
                 0 -> HomeTab(vm, openQuiz, openExam, onTab = { tab = it })
                 1 -> PracticeTab(vm, openQuiz)
@@ -80,6 +89,7 @@ private fun NavBar(selected: Int, modifier: Modifier, onSelect: (Int) -> Unit) {
     ) {
         tabs.forEachIndexed { i, t ->
             val c = if (i == selected) Palette.Cream else Palette.Muted
+            val bounce by androidx.compose.animation.core.animateFloatAsState(if (i == selected) 1.12f else 1f, uz.yolchi.app.ui.theme.Motion.springy(), label = "nb")
             Column(
                 Modifier.weight(1f).clip(RoundedCornerShape(14.dp))
                     .clickable(remember { MutableInteractionSource() }, indication = null) {
@@ -89,7 +99,7 @@ private fun NavBar(selected: Int, modifier: Modifier, onSelect: (Int) -> Unit) {
                     .padding(vertical = 4.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
-                LineIcon(t.icon, c)
+                LineIcon(t.icon, c, Modifier.graphicsLayer { scaleX = bounce; scaleY = bounce; translationY = (1f - bounce) * 18f })
                 Spacer(Modifier.height(3.dp))
                 Text(t.label.t(), style = Type.tiny.copy(color = c))
             }

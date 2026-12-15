@@ -48,6 +48,11 @@ import uz.yolchi.app.data.xpToday
 import uz.yolchi.app.i18n.S
 import uz.yolchi.app.i18n.t
 import uz.yolchi.app.ui.components.Glass
+import uz.yolchi.app.ui.components.CountUp
+import uz.yolchi.app.ui.components.rememberBreath
+import uz.yolchi.app.ui.components.staggerIn
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.foundation.shape.RoundedCornerShape
 import uz.yolchi.app.ui.components.HeroGlow
 import uz.yolchi.app.ui.components.Icon
 import uz.yolchi.app.ui.components.LineIcon
@@ -77,7 +82,7 @@ fun HomeTab(vm: AppViewModel, openQuiz: (Mode, String?) -> Unit, openExam: () ->
             contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 12.dp, bottom = NavClearance),
         ) {
             item {
-                Row(verticalAlignment = Alignment.CenterVertically) {
+                Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.staggerIn(0)) {
                     Column(Modifier.weight(1f)) {
                         val h = LocalTime.now().hour
                         Text((if (h < 12) S.greetMorning else if (h < 18) S.greetDay else S.greetEvening).t(), style = Type.small)
@@ -89,7 +94,7 @@ fun HomeTab(vm: AppViewModel, openQuiz: (Mode, String?) -> Unit, openExam: () ->
             }
             // Hero: exam countdown
             item {
-                Glass(Modifier.fillMaxWidth(), onClick = if (state.examDay == null) ({ picking = true }) else null) {
+                Glass(Modifier.fillMaxWidth().staggerIn(1), onClick = if (state.examDay == null) ({ picking = true }) else null) {
                     val left = state.examDay?.let { it - today }
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         LineIcon(Icon.Calendar, Palette.Secondary, size = 18.dp)
@@ -102,7 +107,7 @@ fun HomeTab(vm: AppViewModel, openQuiz: (Mode, String?) -> Unit, openExam: () ->
                         left == null -> Text(S.noExamDate.t(), style = Type.h3.copy(color = Palette.Sage))
                         left <= 0 -> Text(S.examToday.t(), style = Type.h2)
                         else -> Row(verticalAlignment = Alignment.Bottom) {
-                            Text("$left", style = Type.hero)
+                            CountUp(left.toInt(), Type.hero, durationMs = 1100)
                             Spacer(Modifier.width(10.dp))
                             Text(S.daysLeft.t(), style = Type.body.copy(color = Palette.Secondary), modifier = Modifier.padding(bottom = 10.dp))
                         }
@@ -120,10 +125,10 @@ fun HomeTab(vm: AppViewModel, openQuiz: (Mode, String?) -> Unit, openExam: () ->
             }
             // Bento stats
             item {
-                Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                Row(horizontalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.staggerIn(2)) {
                     Glass(Modifier.weight(1f)) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            LineIcon(Icon.Flame, if (state.currentStreak(today) > 0) Palette.Amber else Palette.Muted, size = 18.dp)
+                            FlickerFlame(state.currentStreak(today) > 0)
                             Spacer(Modifier.width(6.dp))
                             Text(S.streak.t(), style = Type.label)
                         }
@@ -153,7 +158,7 @@ fun HomeTab(vm: AppViewModel, openQuiz: (Mode, String?) -> Unit, openExam: () ->
             }
             // Review + mock exam
             item {
-                Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                Row(horizontalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.staggerIn(3)) {
                     Glass(Modifier.weight(1f).height(118.dp), onClick = { openQuiz(Mode.REVIEW, null) }) {
                         LineIcon(Icon.Repeat, Palette.Secondary)
                         Spacer(Modifier.weight(1f))
@@ -172,6 +177,7 @@ fun HomeTab(vm: AppViewModel, openQuiz: (Mode, String?) -> Unit, openExam: () ->
             }
             items(lessons, key = { it.index }) { lesson ->
                 PathNode(
+                    modifier = Modifier.staggerIn(4 + (lesson.index - currentLesson).coerceIn(0, 6), 70),
                     lesson = lesson,
                     done = lesson.index in state.lessonsDone,
                     current = lesson.index == currentLesson,
@@ -185,19 +191,34 @@ fun HomeTab(vm: AppViewModel, openQuiz: (Mode, String?) -> Unit, openExam: () ->
 }
 
 @Composable
-private fun PathNode(lesson: Lesson, done: Boolean, current: Boolean, unlocked: Boolean, onClick: () -> Unit) {
+private fun PathNode(modifier: Modifier, lesson: Lesson, done: Boolean, current: Boolean, unlocked: Boolean, onClick: () -> Unit) {
     val shift = (sin(lesson.index * 0.95) * 72).dp
     val pulse = if (current) {
         val t = rememberInfiniteTransition(label = "pulse")
         val v by t.animateFloat(1f, 1.08f, infiniteRepeatable(tween(900), RepeatMode.Reverse), label = "p")
         v
     } else 1f
-    Box(Modifier.fillMaxWidth().padding(vertical = 10.dp), contentAlignment = Alignment.Center) {
+    val breath = if (current) rememberBreath() else 0f
+    Box(modifier.fillMaxWidth().padding(vertical = 10.dp), contentAlignment = Alignment.Center) {
         Column(Modifier.offset(x = shift), horizontalAlignment = Alignment.CenterHorizontally) {
+            if (current) {
+                Text(
+                    S.start.t(),
+                    style = Type.label.copy(color = Palette.OnSage),
+                    modifier = Modifier.padding(bottom = 8.dp).clip(RoundedCornerShape(8.dp)).background(Palette.Cream).padding(horizontal = 10.dp, vertical = 4.dp),
+                )
+            }
             val ring = when {
                 current -> Palette.Cream
                 done -> Palette.Sage.copy(alpha = 0.7f)
                 else -> Palette.Hairline
+            }
+            Box(contentAlignment = Alignment.Center) {
+            if (current) {
+                Box(
+                    Modifier.size(72.dp).graphicsLayer { scaleX = 1f + breath * 0.45f; scaleY = 1f + breath * 0.45f; alpha = (1f - breath) * 0.6f }
+                        .border(1.5.dp, Palette.Cream, CircleShape)
+                )
             }
             Box(
                 Modifier.size(72.dp).scale(pulse)
@@ -214,6 +235,7 @@ private fun PathNode(lesson: Lesson, done: Boolean, current: Boolean, unlocked: 
                     else -> LineIcon(Icon.Lock, Palette.Muted, size = 24.dp)
                 }
             }
+            }
             Spacer(Modifier.height(6.dp))
             Text(
                 "${S.lesson.t()} ${lesson.index + 1}",
@@ -227,4 +249,15 @@ private fun PathNode(lesson: Lesson, done: Boolean, current: Boolean, unlocked: 
             )
         }
     }
+}
+
+/** Streak flame that flickers softly while the streak is alive. */
+@Composable
+private fun FlickerFlame(alive: Boolean) {
+    val t = rememberInfiniteTransition(label = "flame")
+    val f by t.animateFloat(0.92f, 1.08f, infiniteRepeatable(tween(520), RepeatMode.Reverse), label = "f")
+    LineIcon(
+        Icon.Flame, if (alive) Palette.Amber else Palette.Muted, size = 18.dp,
+        modifier = Modifier.graphicsLayer { if (alive) { scaleY = f; scaleX = 2f - f } },
+    )
 }

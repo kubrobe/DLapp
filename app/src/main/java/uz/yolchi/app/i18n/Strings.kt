@@ -73,6 +73,7 @@ object S {
     val quit = l("Chiqish", "Выйти")
     val question = l("Savol", "Вопрос")
     val mistakesBack = l("Xatolar takrorlash ro‘yxatiga qo‘shildi.", "Ошибки добавлены в повторение.")
+    val comboLine = l("ketma-ket to‘g‘ri", "подряд верно")
     val perfect = l("Bitta ham xatosiz!", "Ни одной ошибки!")
 
     // Practice

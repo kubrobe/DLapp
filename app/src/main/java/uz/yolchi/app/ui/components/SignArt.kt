@@ -5,6 +5,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
@@ -38,10 +39,12 @@ fun SignArt(signId: String, modifier: Modifier = Modifier) {
     Canvas(modifier) { drawSign(signId, tm) }
 }
 
-private fun DrawScope.drawSign(id: String, tm: TextMeasurer) {
-    val s = size.minDimension
-    val ox = (size.width - s) / 2f
-    val oy = (size.height - s) / 2f
+/** Draws sign [id] centred in [area] (the whole canvas when null). */
+fun DrawScope.drawSign(id: String, tm: TextMeasurer, area: Rect? = null) {
+    val r = area ?: Rect(0f, 0f, size.width, size.height)
+    val s = minOf(r.width, r.height)
+    val ox = r.left + (r.width - s) / 2f
+    val oy = r.top + (r.height - s) / 2f
     fun p(x: Float, y: Float) = Offset(ox + x * s, oy + y * s)
 
     when (id.first()) {

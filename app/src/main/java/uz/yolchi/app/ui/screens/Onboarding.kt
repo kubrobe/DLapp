@@ -81,7 +81,8 @@ fun OnboardingScreen(vm: AppViewModel, onDone: () -> Unit) {
                 ) { s ->
                     Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
                         Mascot(if (s == 2) Mood.Cheer else Mood.Happy, Modifier.size(132.dp))
-                        Spacer(Modifier.height(32.dp))
+                        MovingRoad(Modifier.width(180.dp).height(14.dp))
+                        Spacer(Modifier.height(24.dp))
                         when (s) {
                             0 -> {
                                 Text(S.ob1Title.t(), style = Type.h1, textAlign = TextAlign.Center)
@@ -154,4 +155,31 @@ fun formatDay(epochDay: Long): String {
     val d = LocalDate.ofEpochDay(epochDay)
     val m = listOf("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")[d.monthValue - 1]
     return "${d.dayOfMonth} $m ${d.year}"
+}
+
+/** Dashes slide under the mascot so it looks like it is driving. */
+@Composable
+private fun MovingRoad(modifier: Modifier) {
+    val t = androidx.compose.animation.core.rememberInfiniteTransition(label = "road")
+    val shift by t.animateFloat(
+        0f, 1f,
+        androidx.compose.animation.core.infiniteRepeatable(androidx.compose.animation.core.tween(700, easing = androidx.compose.animation.core.LinearEasing)),
+        label = "s",
+    )
+    androidx.compose.foundation.Canvas(modifier) {
+        val dash = 18.dp.toPx(); val gap = 14.dp.toPx(); val period = dash + gap
+        var x = -period + shift * period * -1 + period
+        x -= period
+        while (x < size.width) {
+            val fadeL = (x / (size.width * 0.3f)).coerceIn(0f, 1f)
+            val fadeR = ((size.width - x) / (size.width * 0.3f)).coerceIn(0f, 1f)
+            drawLine(
+                Palette.Muted.copy(alpha = 0.7f * minOf(fadeL, fadeR)),
+                androidx.compose.ui.geometry.Offset(x, size.height / 2),
+                androidx.compose.ui.geometry.Offset(x + dash, size.height / 2),
+                1.5.dp.toPx(), androidx.compose.ui.graphics.StrokeCap.Round,
+            )
+            x += period
+        }
+    }
 }

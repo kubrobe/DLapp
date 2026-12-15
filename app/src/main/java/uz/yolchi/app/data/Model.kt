@@ -36,6 +36,7 @@ data class QuestionDto(
     val options: List<L10n>,
     val answer: Int,
     val explain: L10n,
+    val scene: Scene? = null,
 )
 
 data class Question(
@@ -47,7 +48,21 @@ data class Question(
     val options: List<L10n>,
     val answer: Int,
     val explain: L10n,
-)
+    /** Optional top-down road situation drawn above the question. */
+    val scene: Scene? = null,
+    /** When set, each option is shown as this road sign's picture instead of text. */
+    val optionSigns: List<String>? = null,
+) {
+    /** Same question with options in a random order, so the right answer's position can't be learned. */
+    fun shuffled(rnd: kotlin.random.Random = kotlin.random.Random.Default): Question {
+        val order = options.indices.shuffled(rnd)
+        return copy(
+            options = order.map { options[it] },
+            optionSigns = optionSigns?.let { list -> order.map { list[it] } },
+            answer = order.indexOf(answer),
+        )
+    }
+}
 
 @Serializable
 data class QuestionFile(val version: Int, val source: String, val questions: List<QuestionDto>)

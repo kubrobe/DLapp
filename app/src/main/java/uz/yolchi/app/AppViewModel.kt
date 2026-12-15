@@ -17,7 +17,9 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     val store = ProgressStore(app)
     val state = store.state
 
-    fun buildSession(mode: Mode, arg: String?): List<Question> {
+    fun buildSession(mode: Mode, arg: String?): List<Question> = rawSession(mode, arg).map { it.shuffled() }
+
+    private fun rawSession(mode: Mode, arg: String?): List<Question> {
         val s = state.value
         return when (mode) {
             Mode.LESSON -> bank.lessons.getOrNull(arg?.toIntOrNull() ?: 0)?.questionIds.orEmpty().mapNotNull(bank::get).shuffled()
@@ -28,7 +30,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             Mode.MIXED -> bank.questions.shuffled().take(15)
             Mode.REVIEW -> s.dueIds(store.today()).mapNotNull(bank::get).take(15).shuffled()
             Mode.MISTAKES -> s.mistakeIds().mapNotNull(bank::get).shuffled().take(15)
-            Mode.SIGNS -> bank.byTopic(Topic.SIGNS).filter { it.id.startsWith("sign_") }.shuffled().take(12)
+            Mode.SIGNS -> bank.byTopic(Topic.SIGNS).filter { it.id.startsWith("sign") }.shuffled().take(12)
         }
     }
 }

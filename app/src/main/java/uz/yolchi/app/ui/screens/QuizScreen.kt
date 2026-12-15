@@ -53,6 +53,13 @@ import uz.yolchi.app.data.Question
 import uz.yolchi.app.i18n.S
 import uz.yolchi.app.i18n.t
 import uz.yolchi.app.ui.components.ButtonKind
+import uz.yolchi.app.ui.components.CountUp
+import uz.yolchi.app.ui.components.DrawnMark
+import uz.yolchi.app.ui.components.Glass
+import uz.yolchi.app.ui.components.Sparks
+import uz.yolchi.app.ui.components.staggerIn
+import uz.yolchi.app.ui.theme.Motion
+import androidx.compose.ui.graphics.graphicsLayer
 import uz.yolchi.app.ui.components.GlassButton
 import uz.yolchi.app.ui.components.HeroGlow
 import uz.yolchi.app.ui.components.Icon
@@ -81,6 +88,7 @@ fun QuizScreen(vm: AppViewModel, mode: Mode, arg: String?, onClose: () -> Unit) 
     var firstTryCorrect by remember { mutableIntStateOf(0) }
     var done by remember { mutableStateOf(initial.isEmpty()) }
     var mascotLine by remember { mutableIntStateOf(0) }
+    var combo by remember { mutableIntStateOf(0) }
     val haptic = LocalHapticFeedback.current
     val hapticsOn = vm.state.value.haptics
 
@@ -116,9 +124,26 @@ fun QuizScreen(vm: AppViewModel, mode: Mode, arg: String?, onClose: () -> Unit) 
                 Spacer(Modifier.width(12.dp))
                 SageBar(index.toFloat() / queue.size, Modifier.weight(1f))
                 Spacer(Modifier.width(12.dp))
-                LineIcon(Icon.Bolt, Palette.Sage, size = 18.dp)
-                Spacer(Modifier.width(4.dp))
-                Text("$xp", style = Type.label.copy(color = Palette.Sage))
+                Box {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        LineIcon(Icon.Bolt, Palette.Sage, size = 18.dp)
+                        Spacer(Modifier.width(4.dp))
+                        Text("$xp", style = Type.label.copy(color = Palette.Sage))
+                    }
+                    XpFloat(xp, Modifier.align(Alignment.TopEnd))
+                }
+            }
+            AnimatedVisibility(
+                visible = combo >= 3 && picked != null,
+                enter = fadeIn() + androidx.compose.animation.scaleIn(Motion.springy()),
+                exit = fadeOut(),
+                modifier = Modifier.align(Alignment.CenterHorizontally),
+            ) {
+                Text(
+                    "$combo× " + S.comboLine.t(),
+                    style = Type.label.copy(color = Palette.Sage),
+                    modifier = Modifier.clip(RoundedCornerShape(50)).background(Palette.SageTint).padding(horizontal = 12.dp, vertical = 5.dp),
+                )
             }
             AnimatedContent(
                 targetState = index,
@@ -149,6 +174,7 @@ fun QuizScreen(vm: AppViewModel, mode: Mode, arg: String?, onClose: () -> Unit) 
                         vm.store.recordAnswer(question, right)
                         mascotLine = (0..9).random()
                         if (hapticsOn) haptic.performHapticFeedback(if (right) HapticFeedbackType.LongPress else HapticFeedbackType.TextHandleMove)
+                        combo = if (right) combo + 1 else 0
                         if (right) {
                             xp += XP_PER_CORRECT
                             if (question.id !in missedOnce) firstTryCorrect++
@@ -175,8 +201,8 @@ fun QuizScreen(vm: AppViewModel, mode: Mode, arg: String?, onClose: () -> Unit) 
                     .navigationBarsPadding().padding(20.dp)
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Mascot(if (isRight) Mood.Cheer else Mood.Sad, Modifier.size(56.dp))
-                    Spacer(Modifier.width(12.dp))
+                    DrawnMark(isRight, size = 44.dp)
+                    Spacer(Modifier.width(14.dp))
                     Column(Modifier.weight(1f)) {
                         Text(if (isRight) S.correct.t() else S.wrong.t(), style = Type.h3.copy(color = if (isRight) Palette.Sage else Palette.Clay))
                         Text(
@@ -184,6 +210,7 @@ fun QuizScreen(vm: AppViewModel, mode: Mode, arg: String?, onClose: () -> Unit) 
                             style = Type.small,
                         )
                     }
+                    Mascot(if (isRight) Mood.Cheer else Mood.Sad, Modifier.size(52.dp))
                 }
                 Spacer(Modifier.height(12.dp))
                 if (!isRight) {
@@ -210,21 +237,64 @@ fun SessionResult(title: String, accuracy: Float, xp: Int, perfect: Boolean, emp
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Spacer(Modifier.weight(0.7f))
-            Mascot(if (empty) Mood.Calm else Mood.Cheer, Modifier.size(140.dp))
-            Spacer(Modifier.height(28.dp))
+            Box(contentAlignment = Alignment.Center) {
+                if (!empty) Sparks(Modifier.size(240.dp))
+                Mascot(if (empty) Mood.Calm else Mood.Cheer, Modifier.size(140.dp).staggerIn(0))
+            }
+            Spacer(Modifier.height(20.dp))
             if (empty) {
                 Text(S.reviewNone.t(), style = Type.h2, textAlign = TextAlign.Center)
             } else {
-                Text(title, style = Type.h1, textAlign = TextAlign.Center)
-                Text(if (perfect) S.perfect.t() else S.mistakesBack.t(), style = Type.h3.copy(color = Palette.Muted), textAlign = TextAlign.Center)
+                DrawnMark(true, Modifier.staggerIn(1), size = 40.dp)
+                Spacer(Modifier.height(14.dp))
+                Text(title, style = Type.h1, textAlign = TextAlign.Center, modifier = Modifier.staggerIn(2))
+                Text(if (perfect) S.perfect.t() else S.mistakesBack.t(), style = Type.h3.copy(color = Palette.Muted), textAlign = TextAlign.Center, modifier = Modifier.staggerIn(3))
                 Spacer(Modifier.height(28.dp))
-                Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    StatCard(S.accuracy.t(), "${(accuracy * 100).toInt()}%", Modifier.weight(1f), progress = accuracy)
-                    StatCard(S.earned.t(), "+$xp", Modifier.weight(1f))
+                Row(horizontalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.staggerIn(4)) {
+                    Glass(Modifier.weight(1f)) {
+                        Text(S.accuracy.t(), style = Type.label)
+                        Spacer(Modifier.height(8.dp))
+                        CountUp((accuracy * 100).toInt(), Type.number.copy(fontSize = Type.number.fontSize * 1.2f), suffix = "%")
+                        Spacer(Modifier.height(10.dp))
+                        SageBar(accuracy, height = 4.dp)
+                    }
+                    Glass(Modifier.weight(1f)) {
+                        Text(S.earned.t(), style = Type.label)
+                        Spacer(Modifier.height(8.dp))
+                        CountUp(xp, Type.number.copy(fontSize = Type.number.fontSize * 1.2f, color = Palette.Sage), prefix = "+")
+                        Spacer(Modifier.height(10.dp))
+                        SageBar(1f, height = 4.dp, color = Palette.Sage.copy(alpha = 0.35f))
+                    }
                 }
             }
             Spacer(Modifier.weight(1f))
-            GlassButton(S.backHome.t(), Modifier.fillMaxWidth(), ButtonKind.Primary, onClick = onHome)
+            GlassButton(S.backHome.t(), Modifier.fillMaxWidth().staggerIn(5), ButtonKind.Primary, onClick = onHome)
         }
+    }
+}
+
+/** "+10" that floats up and fades each time XP grows. */
+@Composable
+private fun XpFloat(xp: Int, modifier: Modifier) {
+    val anim = remember { androidx.compose.animation.core.Animatable(1f) }
+    var last by remember { mutableIntStateOf(xp) }
+    var gained by remember { mutableIntStateOf(0) }
+    LaunchedEffect(xp) {
+        if (xp > last) {
+            gained = xp - last
+            anim.snapTo(0f)
+            anim.animateTo(1f, tween(900))
+        }
+        last = xp
+    }
+    if (anim.value < 1f && gained > 0) {
+        Text(
+            "+$gained",
+            style = Type.label.copy(color = Palette.Sage),
+            modifier = modifier.graphicsLayer {
+                translationY = -28f * density * anim.value
+                alpha = 1f - anim.value
+            },
+        )
     }
 }
